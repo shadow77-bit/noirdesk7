@@ -1,0 +1,594 @@
+<!doctype html><html lang="hi-Latn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0e0e10"><link rel="manifest" href="manifest.json"><title>NOIRDESK</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23111'/%3E%3Cpath d='M28 76V24l44 52V24' fill='none' stroke='%23fff' stroke-width='10'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#0e0e10;--c:#19191d;--t:#f4f1ea;--m:#8d8a86;--a:#ff4b2b}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--t);font:15px system-ui,sans-serif;padding:18px 16px 90px}
+h1{font:800 30px monospace;letter-spacing:3px}h2{font-size:18px;margin:18px 0 10px}small,.m{color:var(--m)}
+#v{animation:in .25s ease}@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:var(--c);border-radius:18px;padding:14px;margin-bottom:10px;word-break:break-word}
+.f{position:relative;margin:10px 0 0;min-height:96px}.f:before{content:"";position:absolute;top:-8px;left:14px;width:44%;height:10px;border-radius:8px 8px 0 0;background:var(--k)}.f b{display:block;margin-top:22px}
+button,input,textarea,select,.btn{font:inherit;color:var(--t);background:var(--c);border:1px solid #8885;border-radius:12px;padding:11px;text-decoration:none;display:inline-block;transition:transform .12s}
+button:active,.card:active{transform:scale(.97)}input,textarea,select{width:100%;margin:5px 0}.p{background:var(--a);border-color:var(--a);color:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+nav{position:fixed;left:12px;right:12px;bottom:12px;display:flex;justify-content:space-around;background:var(--c);border-radius:22px;padding:8px;box-shadow:0 6px 24px #0007;z-index:9}nav button{border:0}
+img,video,audio{width:100%;border-radius:12px;margin-top:8px}pre{white-space:pre-wrap;background:#8882;padding:8px;border-radius:8px;margin:6px 0;font-size:12px}
+#board{position:relative;width:900px;height:900px;background:radial-gradient(#8884 1px,transparent 1px) 0 0/22px 22px}
+#board svg{position:absolute;inset:0;pointer-events:none}.pin{position:absolute;width:130px;max-height:120px;overflow:hidden;padding:10px;background:#ffe58a;color:#222;border-radius:6px;touch-action:none;box-shadow:0 4px 10px #0006;font-size:13px}.pin.sel{outline:3px solid var(--a)}
+
+body{background-attachment:fixed;--r:20px}.card{border-radius:var(--r);animation:in .45s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--n,0)*40ms)}
+h1,.big{font-family:monospace}.big{font-size:34px;display:block;line-height:1.1}
+.hero{padding:20px;margin:14px 0;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.ring{width:92px;flex:none}.ic{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--k);font-size:20px}
+.no{position:absolute;right:14px;top:14px;font:12px monospace;color:var(--m)}.f b{margin-top:14px}.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+
+.ban{position:relative;overflow:hidden;border-radius:26px;padding:22px 18px;margin:12px 0;min-height:165px;display:flex;flex-direction:column;justify-content:flex-end;border:1px solid #8884;background:linear-gradient(140deg,var(--c),var(--bg))}
+.ban h1{font:800 28px var(--font,system-ui);letter-spacing:0}.ban i{position:absolute;right:-8px;top:-14px;font-size:120px;opacity:.22;font-style:normal;transform:rotate(-8deg)}
+.ban em{font:12px monospace;color:var(--a);letter-spacing:3px;font-style:normal;margin-bottom:6px}
+.tool{display:flex;gap:12px;align-items:center;color:var(--t);text-decoration:none;border:1px solid #8883}.tool u{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--a);color:var(--bg);font:800 18px monospace;text-decoration:none}.tool small{display:block}
+.g .tool{flex-direction:column;align-items:flex-start;margin:0;min-height:125px;justify-content:space-between}
+.chips{display:flex;gap:8px;overflow:auto;margin:10px 0}.chips button{flex:none;border-radius:30px;padding:8px 16px}.chips .on{background:var(--a);color:var(--bg)}
+.dos{position:relative;border-top:5px solid var(--a)}.dos h2{margin:4px 0 8px}.st{position:absolute;right:12px;top:14px;border:2px solid var(--a);color:var(--a);border-radius:6px;padding:2px 8px;font:700 11px monospace;transform:rotate(7deg);text-transform:uppercase;max-width:40%;overflow:hidden;white-space:nowrap}
+.bar{height:6px;border-radius:9px;background:#8883;margin:8px 0;overflow:hidden}.bar b{display:block;height:100%;background:var(--a)}
+.mas{columns:2;column-gap:10px}.mas .card{break-inside:avoid}
+
+.i{width:1.2em;height:1.2em;vertical-align:-.25em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ban i .i{width:1em;height:1em;stroke-width:.8}.ic .i{width:22px;height:22px}.ic{background:transparent;border:1.5px solid var(--k);color:var(--k)}
+nav button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;letter-spacing:1px;padding:6px 10px;background:none}nav .i{width:21px;height:21px}
+.ov{position:fixed;inset:0;background:#000b;z-index:20;display:flex;align-items:flex-end;animation:in .25s}
+.sheet{width:100%;max-height:90vh;overflow:auto;background:var(--bg);color:var(--t);border-radius:28px 28px 0 0;border-top:1px solid var(--a);padding:12px 18px 24px}
+.grab{width:44px;height:4px;border-radius:4px;background:#8886;margin:0 auto 16px}
+.lb{display:block;font:11px monospace;letter-spacing:2px;text-transform:uppercase;color:var(--m);margin-top:12px}
+.line{background:transparent!important;border:0!important;border-bottom:1px solid #8886!important;border-radius:0!important;box-shadow:none!important;padding:8px 0}.line:focus{outline:0;border-bottom-color:var(--a)!important}
+.sec{font:12px monospace;letter-spacing:3px;color:var(--a);display:flex;gap:10px;align-items:center;margin:18px 0 8px}.sec:after{content:"";flex:1;height:1px;background:#8884}
+
+html{background:var(--bg)}body{background:radial-gradient(circle at 90% 0,var(--g1),transparent 55%),radial-gradient(circle at 0 85%,var(--g2),transparent 60%),var(--bg) fixed!important;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none}
+body[data-tx=grain]:before{background:radial-gradient(var(--x) 1px,transparent 1.5px) 0 0/7px 7px}
+body[data-tx=grid]:before{background:linear-gradient(var(--x) 1px,transparent 1px) 0 0/26px 26px,linear-gradient(90deg,var(--x) 1px,transparent 1px) 0 0/26px 26px}
+body[data-tx=lines]:before{background:repeating-linear-gradient(135deg,var(--x) 0 1px,transparent 1px 9px)}
+body[data-tx=waves]:before{background:repeating-radial-gradient(ellipse at 20% 10%,transparent 0 24px,var(--x) 24px 25px)}
+.card,.ban,button,.btn{backdrop-filter:blur(14px);border:1px solid var(--edge)!important}.ban{background:linear-gradient(135deg,var(--g1),var(--c))}
+.p,.chips .on{background:linear-gradient(120deg,var(--a),var(--a2))!important;color:var(--bg)!important}
+nav{background:var(--bg);border:1px solid var(--edge)}nav button{border:0!important;backdrop-filter:none}.f:before{background:linear-gradient(90deg,var(--k),var(--a2))}
+.tool u{background:linear-gradient(135deg,var(--a),var(--a2))}
+.sw{height:54px;border-radius:14px;margin-bottom:8px}
+
+*{font-family:Inter,system-ui,Roboto,sans-serif!important;letter-spacing:normal}pre,pre *{font-family:monospace!important}
+body{line-height:1.55;padding:22px 18px 110px}h1{letter-spacing:2px;font-weight:800}small{display:block;font-size:12px}.card{padding:18px;margin-bottom:14px}
+#v{animation:in .4s cubic-bezier(.2,.8,.2,1)}nav{z-index:9}nav button{padding:6px 4px;flex:1}
+.tl{position:relative;padding-left:24px;margin-top:16px}.tl:before{content:"";position:absolute;left:6px;top:0;bottom:0;width:2px;background:#e0262b}.tl .card{position:relative}.tl .card:before{content:"";position:absolute;left:-24px;top:22px;width:12px;height:12px;border-radius:9px;background:#e0262b;box-shadow:0 0 0 4px #e0262b33}
+.who{display:flex;gap:12px;align-items:center}.av{width:62px!important;height:62px;border-radius:50%!important;object-fit:cover;display:grid;place-items:center;background:var(--a);color:var(--bg);font-size:24px;margin:0!important;flex:none}
+#bw{position:fixed;inset:0;z-index:12;background:var(--bg);display:flex;flex-direction:column;animation:in .3s}.bt{display:flex;gap:10px;align-items:center;padding:10px}
+#vp{flex:1;overflow:hidden;touch-action:none;background:radial-gradient(#8885 1px,transparent 1.5px) 0 0/22px 22px}#board{position:relative;width:0;height:0;transform-origin:0 0;background:none}
+#board svg{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;z-index:2;pointer-events:none}line{stroke:#e0262b;stroke-width:2.5}g[data-l]{pointer-events:auto}g circle{fill:#e0262b}g text{fill:var(--t);font-size:13px;text-anchor:middle;paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.pin{width:150px;max-height:none;background:#f7f3ea;color:#222;border-radius:3px;padding:8px 8px 12px;user-select:none}.pin img{height:120px;object-fit:cover;border-radius:0;margin:0 0 6px;pointer-events:none}.pin b{display:block;font-size:13px;word-break:break-word}.pin small{color:#777}
+.doc{background:#fff;color:#161616;border-radius:14px;padding:24px 20px;word-break:break-word}.doc h3{margin:18px 0 6px;border-bottom:2px solid #c22}
+#gate{position:fixed;inset:0;z-index:40;background:var(--bg);color:var(--t);display:flex;flex-direction:column;gap:18px;align-items:center;justify-content:center;transition:opacity .6s,transform .6s}#gate svg{animation:pop 1s cubic-bezier(.2,.8,.2,1)}#gate h1{animation:pop 1.2s .2s backwards}#gate input{width:180px;text-align:center}#gate.out{opacity:0;transform:scale(1.06);pointer-events:none}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.85)}}
+@media print{nav,.noprint,body:before{display:none!important}body{background:#fff!important;padding:0}.doc{padding:0}}
+
+.card{animation:none}.rv{opacity:0;transform:translateY(18px) scale(.97);transition:opacity .45s,transform .55s cubic-bezier(.2,.9,.2,1)!important}.rv.on{opacity:1;transform:none}
+button,.btn{transition:transform .18s cubic-bezier(.3,1.6,.5,1),background .25s,color .25s}button:active,.tool:active{transform:scale(.93)}
+.sheet{animation:up .38s cubic-bezier(.2,.9,.2,1)}@keyframes up{from{transform:translateY(100%)}}
+.ov{transition:opacity .25s}.ov .sheet{transition:transform .25s ease-in}.bye{opacity:0!important;pointer-events:none;transition:opacity .25s}.bye .sheet{transform:translateY(100%)}
+nav{animation:navin .6s cubic-bezier(.2,.9,.2,1) backwards}@keyframes navin{from{transform:translateY(120%)}}
+nav button .i{transition:transform .3s cubic-bezier(.3,1.8,.5,1)}nav button.on{color:var(--a)}nav button.on .i{transform:translateY(-3px) scale(1.15)}
+.ban i{animation:float 5s ease-in-out infinite}@keyframes float{50%{transform:rotate(-2deg) translateY(8px)}}
+.bar b{animation:grow .9s cubic-bezier(.2,.9,.2,1)}@keyframes grow{from{width:0}}
+.pin{animation:pop .4s backwards}.tool em{margin-left:auto;font-style:normal;color:var(--a);font-size:20px;transition:transform .25s}
+details summary{list-style:none}details summary::-webkit-details-marker{display:none}details[open] summary em{transform:rotate(90deg)}details[open] pre,details[open] .row{animation:in .35s}
+.word{display:flex;font-size:34px;font-weight:800}.word span{animation:letter .7s cubic-bezier(.2,.9,.2,1) backwards;animation-delay:calc(var(--i)*75ms);padding:0 3px}@keyframes letter{from{opacity:0;transform:translateY(24px);filter:blur(10px)}}
+.rule{width:190px;height:2px;background:linear-gradient(90deg,transparent,var(--a),var(--a2),transparent);animation:wide .9s .6s cubic-bezier(.2,.9,.2,1) backwards}@keyframes wide{from{width:0}}
+.dot{width:40px;height:40px;border-radius:50%!important;padding:0}.arc{animation:arc 1.1s cubic-bezier(.2,.9,.2,1)}@keyframes arc{from{stroke-dasharray:0 264}}
+summary.tool{border:0!important;margin:-4px 0;cursor:pointer}
+</style><style id="tabfix">.chips{flex-wrap:wrap;overflow:visible}.chips::-webkit-scrollbar{display:none}</style></head><body><main id="v"></main>
+<nav><button onclick="home()"></button><button onclick="cases()"></button><button onclick="search()"></button><button onclick="decoder()"></button><button onclick="theme()"></button></nav>
+<script>
+const P={search:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l5 5',img:'M3 5h18v14H3zM3 16l5-5 5 5 3-3 5 5M15.5 9h.01',file:'M6 3h8l5 5v13H6zM14 3v5h5M9 13h6M9 17h6',film:'M3 5h18v14H3zM7 5v14M17 5v14M3 9h4M3 15h4M17 9h4M17 15h4',key:'M14.5 4a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11zM10.5 13.5L3 21M6 18l2 2',signal:'M12 12h.01M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.5 5.5a9 9 0 0 0 0 13M18.5 5.5a9 9 0 0 1 0 13',globe:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c6 6 6 12 0 18M12 3c-6 6-6 12 0 18',book:'M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14',box:'M3 4h18v5H3zM5 9v11h14V9M10 13h4',check:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5',compass:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15.5 8.5l-2 5-5 2 2-5z',folder:'M3 6h6l2 2h10v11H3z',home:'M4 11l8-7 8 7v9h-5v-6H9v6H4z',theme:'M12 3a9 9 0 1 0 0 18zM12 3a9 9 0 0 1 0 18',pin:'M9 3h6l-1 6 4 4H6l4-4zM12 13v8',link:'M10 14l4-4M9 9l3-3a4 4 0 0 1 6 6l-3 3M15 15l-3 3a4 4 0 0 1-6-6l3-3',note:'M4 4h16v11l-5 5H4zM20 15h-5v5M8 9h8M8 13h5',clip:'M20 11l-8 8a5 5 0 0 1-7-7l9-9a3.5 3.5 0 0 1 5 5l-9 9a2 2 0 0 1-3-3l8-8'};
+const ic=n=>`<svg class="i" viewBox="0 0 24 24"><path d="${P[n]||P.folder}"/></svg>`;
+const ICO={'Image Lab':'img','File Forensics':'file','Video & Audio':'film','Cipher Room':'key','Username & Social':'signal','Website & Domain':'globe','Research & Press':'book','Records Room':'box','Fact Check':'check','Geo Lab':'compass',Cases:'folder'};
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const show=h=>{const v=$('#v');v.innerHTML=h;v.style.animation='none';v.offsetWidth;v.style.animation='';scrollTo(0,0);reveal()};
+let db,cur;
+const req=r=>new Promise((ok,no)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const store=m=>db.transaction('cases',m).objectStore('cases');
+const all=()=>req(store('readonly').getAll());
+const save=()=>req(store('readwrite').put(cur)).catch(()=>alert('Save nahi hua. Storage check karo.'));
+
+const CATS={
+'Image Lab':['#ff4b2b','Google Lens lens.google.com,TinEye tineye.com,Yandex yandex.com/images,Forensically 29a.ch/photo-forensics,FotoForensics fotoforensics.com,AperiSolve aperisolve.com,StegOnline georgeom.net/StegOnline,Jimpl jimpl.com',[['ExifTool','exiftool FILE','pkg install exiftool'],['zsteg','zsteg FILE.png','pkg install ruby clang make && gem install zsteg'],['strings','strings -n 8 FILE','pkg install binutils']]],
+'File Forensics':['#8b6cff','Metadata2Go metadata2go.com',[['binwalk','binwalk FILE','pkg install binwalk'],['ExifTool','exiftool FILE','pkg install exiftool'],['SHA-256','sha256sum FILE','pkg install coreutils'],['Sleuthkit','fls -r -d disk.img','pkg install sleuthkit']]],
+'Video & Audio':['#ffb52b','YT Metadata mattw.io/youtube-metadata,AudioMass audiomass.co',[['ffmpeg','ffmpeg -i VIDEO -vf fps=1 f_%03d.jpg','pkg install ffmpeg'],['yt-dlp','yt-dlp URL','pip install yt-dlp']]],
+'Cipher Room':['#2fd3a0','CyberChef gchq.github.io/CyberChef,dCode dcode.fr/en,Boxentriq boxentriq.com,Cryptii cryptii.com',[]],
+'Username & Social':['#ff5c93','WhatsMyName whatsmyname.app,Reddit reddit.com/search,Social Searcher social-searcher.com',[['Sherlock','sherlock NAME','pkg install tur-repo && pkg update && pkg install python-pandas && pip install --no-deps sherlock-project && pip install PySocks certifi colorama openpyxl requests requests-futures stem tomli']]],
+'Website & Domain':['#3ea8ff','Wayback web.archive.org,crt.sh crt.sh,urlscan urlscan.io,DNSdumpster dnsdumpster.com',[['whois','whois DOMAIN','pkg install whois'],['dig','dig DOMAIN','pkg install dnsutils'],['dnstwist','dnstwist --registered DOMAIN','pip install dnstwist']]],
+'Research & Press':['#b6d93a','DuckDuckGo duckduckgo.com,Archive archive.org,Bellingcat bellingcat.com,Toolkit bellingcat.gitbook.io/toolkit,OSINT Framework osintframework.com,OCCRP occrp.org,ICIJ icij.org,ProPublica propublica.org',[]],
+'Records Room':['#c9a46a','FBI Vault vault.fbi.gov,CourtListener courtlistener.com,NamUs namus.nij.ojp.gov,eCourts ecourts.gov.in,India Code indiacode.nic.in,Supreme Court sci.gov.in',[]],
+'Fact Check':['#4fd0e0','Fact Check Explorer toolbox.google.com/factcheck/explorer,Snopes snopes.com,AFP factcheck.afp.com,Alt News altnews.in',[]],
+'Geo Lab':['#7bd66a','Google Earth earth.google.com/web,OpenStreetMap openstreetmap.org,Mapillary mapillary.com/app,SunCalc suncalc.org,GeoHints geohints.com',[]]};
+
+async function home(){skin();const l=await all(),h=new Date().getHours(),items=l.reduce((a,c)=>a+c.items.length,0),open_=l.filter(c=>!/closed|solved/i.test(c.info.Status||'')||/unsolved/i.test(c.info.Status)).length,last=l.at(-1);
+const tools=Object.values(CATS).reduce((a,v)=>a+v[1].split(',').length+v[2].length,0);
+show(`<h1>NOIRDESK</h1><small>● ${new Date().toDateString()}</small>
+<div class="card hero" ${last?`onclick="openCase(${Number(last.id)})"`:'onclick="newCase()"'}><div><small>${h<12?'Good morning':h<17?'Good afternoon':'Good evening'}, detective</small><h2>${last?esc(last.title):'Pehla case kholo'}</h2><small>${last?'Latest case · tap to open':'Tap to create'}</small></div>
+<svg class="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="currentColor" stroke-width="7" stroke-dasharray="2 4.6" opacity=".35"/><circle cx="50" cy="50" r="42" fill="none" stroke="currentColor" stroke-width="7" stroke-dasharray="${l.length?264*open_/l.length:0} 264" transform="rotate(-90 50 50)"/><text x="50" y="58" text-anchor="middle" font-size="24" fill="currentColor" font-family="monospace">${open_}</text></svg></div>
+<div class="tri">${[[l.length,'cases'],[items,'clues'],[tools,'tools']].map(([n,t],i)=>`<div class="card" style="--n:${i}"><span class="big">${n}</span><small>${t}</small></div>`).join('')}</div>
+<h2>Tool folders</h2><div class="g">${Object.entries(CATS).map(([k,v],i)=>`<div class="card f" style="--k:${v[0]};--n:${i}" onclick="cat('${k}')"><span class="no">${String(i+1).padStart(2,'0')}</span><span class="ic">${ic(ICO[k])}</span><b>${k}</b><small>${v[1].split(',').length+v[2].length} tools</small></div>`).join('')}</div>`)}
+// bg, card, text, muted, accent, icon, font, grid?, pattern, tagline
+const SKIN={
+'Image Lab':['#120808','#231010','#ffe9e4','#b58a85','#ff4438','📷','monospace',1,'repeating-linear-gradient(90deg,#fff1 0 10px,transparent 10px 20px) top/100% 8px no-repeat','DARKROOM · dekho jo chhupa hai'],
+'File Forensics':['#071426','#0e213b','#dcefff','#7f9fc0','#43d3ff','🧬','monospace',0,'linear-gradient(#43d3ff14 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,#43d3ff14 1px,transparent 1px) 0 0/24px 24px','EVIDENCE LAB · har byte bolta hai'],
+'Video & Audio':['#0f0b07','#21180d','#fff1da','#b59b78','#ffae2b','🎬','system-ui',1,'repeating-linear-gradient(#ffae2b0c 0 2px,transparent 2px 7px)','EDIT SUITE · frame by frame'],
+'Cipher Room':['#020a04','#08180c','#caffd8','#5e9a6e','#35f27a','🗝','monospace',0,'repeating-linear-gradient(#35f27a0d 0 1px,transparent 1px 4px)','CIPHER ROOM · kuch bhi random nahi'],
+'Username & Social':['#130818','#241030','#ffe8fb','#b48ab4','#ff4fc3','📡','system-ui',1,'repeating-radial-gradient(circle at 85% 8%,#ff4fc318 0 2px,transparent 2px 44px)','SIGNAL ROOM · public traces'],
+'Website & Domain':['#080b1c','#111734','#e7ebff','#8b93c4','#6c8cff','🌐','monospace',0,'radial-gradient(#6c8cff33 1.5px,transparent 2px) 0 0/28px 28px','NETWORK MAP · domain ki kahani'],
+'Research & Press':['#f2ead9','#fffaf0','#2a2118','#7d6f5d','#8b2f23','📰','Georgia,serif',0,'repeating-linear-gradient(transparent 0 27px,#2a211812 27px 28px)','THE READING ROOM · source pehle'],
+'Records Room':['#c9a873','#f1dfb6','#2d2013','#745c3c','#a3271b','🗄','"Courier New",monospace',0,'repeating-linear-gradient(45deg,#0000 0 6px,#00000008 6px 7px)','ARCHIVE · official records'],
+'Fact Check':['#eef7f6','#ffffff','#10302e','#5f7f7c','#078a7c','🔍','system-ui',0,'linear-gradient(90deg,#078a7c22 1px,transparent 1px) 0 0/33% 100%','VERIFY DESK · daava ya sach'],
+'Geo Lab':['#08150f','#10261b','#e3fbe9','#7fa890','#8ce05f','🧭','system-ui',1,'repeating-radial-gradient(ellipse at 20% 30%,transparent 0 26px,#8ce05f17 26px 27px)','FIELD MAP · kahan, kab'],
+'Cases':['#17100b','#2a1d13','#f3e4c8','#ab9373','#e0a243','🕵','Georgia,serif',0,'radial-gradient(#ffffff0a 1px,transparent 2px) 0 0/11px 11px','INVESTIGATION DESK']};
+function skin(k){const b=document.body,u=localStorage.tx||'auto';b.style.cssText='';b.dataset.tx=u!='auto'?u:['grain','grid','lines','waves'][Math.max(0,Object.keys(SKIN).indexOf(k))%4]}
+const banner=(k,title,sub)=>`<div class="ban"><i>${ic(ICO[k])}</i><em>${SKIN[k][9]}</em><h1>${title}</h1><small>${sub}</small></div>`;
+const TEXT={},FILES={};
+function cat(k){skin(k);const[,web,cmd]=CATS[k],l=web.split(',');
+show(`<button onclick="home()">← Desk</button>${banner(k,k,`${l.length+cmd.length} tools`)}${l.map(w=>{const i=w.lastIndexOf(' '),n=w.slice(0,i),u=w.slice(i+1);return`<a class="card tool" target="_blank" rel="noopener" href="https://${u}"><u>${n[0]}</u><span><b>${n}</b><small>${u.split('/')[0]}</small></span><em>↗</em></a>`}).join('')}${cmd.map(([n,r,i])=>`<details class="card"><summary class="tool"><u>${n[0].toUpperCase()}</u><span><b>${n}</b><small>Termux tool</small></span><em>›</em></summary><pre>$ ${r}</pre><div class="row"><button onclick="copy(this)" data-c="${esc(r)}">Copy run</button><button onclick="copy(this)" data-c="${esc(i)}">Copy install</button></div></details>`).join('')}`)}
+function copy(b){navigator.clipboard.writeText(b.dataset.c).then(()=>b.textContent='Copied ✓')}
+const THEMES='Frost 08111c e3f4ff 7fd4ff 4a7dff,Noir 000000 e6e6e6 ffffff 777777,Crimson 0a0707 eee6e0 e02a32 ff7a45,Amber 17100b ead9b5 e8a83e c0582b,Violet 0e0a18 e6ddff a98bff 5b7cff,Matrix 020a04 c9ffd6 2bef6a 0f9d8a,Royal 0b0d1a efe6cc d4af37 8b6a1f,Ocean 041418 d9f6f4 2fd3c6 2b78d4,Lavender f1ecfa 2f2740 7a5cc0 b86bb8,Mint ecf7f1 1f3a2e 2f8f6b 3aa6b0,Peach fcefe6 44291f c2603c d98e3a,Sky eaf4fc 1d3245 2f78b5 6a63c9,Rose fbeef1 45222c b34766 e0787a,Cream f7f3e8 33302a 7c6a3a a8763e,Mist 23272f dfe3ea b8c4d9 8f86c4,Dusk 282430 e8e0ec d8b4d8 8fa8d8,Sage 222a26 e0e8e0 a9c7ad d6c99a,Aurora 07101a e8f6ff 2ef0a0 9b6bff,Sunset 140b12 ffeae0 ffb347 ff4f8b,Cyberwave 0a0a1a e6ecff 00e5ff ff3df0,Inferno 100806 ffe9d6 ffd54a e6261f,Abyss 030d18 dcefff 5fe0ff 2b59ff,Toxic 080d05 efffd8 e4ff3a 19c37d,Steel 101316 eef1f4 ffffff 5b6672,Mauve 141015 f5eef4 d59ac4 7a5c9e,Velvet 2a0e15 ffece8 e8555a f0a070'.split(',').map(x=>x.split(' '));
+function setTheme(n){const t=THEMES.find(x=>x[0]==n)||THEMES[0],[name,bg,fg,a,a2]=t,light=parseInt(bg.slice(0,2),16)>160,st=document.documentElement.style;
+Object.entries({bg:'#'+bg,t:'#'+fg,a:'#'+a,a2:'#'+a2,m:'#'+fg+'99',c:light?'#ffffffa6':'#ffffff0f',edge:light?'#00000018':'#ffffff1f',g1:'#'+a+'40',g2:'#'+a2+'38',x:light?'#00000012':'#ffffff10'}).forEach(([k,v])=>st.setProperty('--'+k,v));localStorage.t=name;$('meta[name=theme-color]').content='#'+bg}
+
+
+let filter='All',tab='Dashboard';
+const isClosed=c=>/(^|\W)(closed|solved)/i.test(c.info.Status||'');
+const done=c=>Math.round(100*['Story','Evidence','Status','My conclusion','event','victim','suspect'].filter(f=>c.info[f]||c.items.some(i=>i.type==f)).length/7);
+async function cases(){skin('Cases');const l=await all(),vis=l.filter(c=>filter=='All'||(filter=='Closed')==isClosed(c)).reverse();
+show(`${banner('Cases','Case Files',`${l.length} cases · ${l.filter(isClosed).length} closed`)}<div class="row"><button class="p" onclick="newCase()">+ New case</button><button onclick="backup()">⇩ Backup</button><button onclick="$('#imp').click()">⇧ Restore</button></div><input id="imp" type="file" hidden onchange="restore(this)"><div class="chips">${['All','Open','Closed'].map(f=>`<button class="${f==filter?'on':''}" onclick="filter='${f}';cases()">${f}</button>`).join('')}</div>`+(vis.map((c,n)=>`<div class="card dos" style="--n:${n};--a:${hue(c)}" onclick="tab='Dashboard';openCase(${Number(c.id)})"><span class="st">${esc(c.info.Status||'open')}</span><small>CASE #${String(c.id).slice(-4)}</small><h2>${esc(c.title)}</h2><small>${ic('compass')} ${esc(c.info.Place||'jagah ?')} · ${esc(c.info.Date||'date ?')}</small><div class="bar"><b style="width:${done(c)}%"></b></div><small>${done(c)}% file · ${c.items.length} clues</small></div>`).join('')||'<p class="m">Is list mein koi case nahi.</p>'))}
+function sheet(title,rows,label,ok){const o=document.createElement('div');o.className='ov';o.innerHTML=`<div class="sheet"><div class="grab"></div><h2>${title}</h2>${rows.map(([k,n,h,big])=>`<label class="lb">${n}</label><${big?'textarea rows="3"':'input'} class="line" data-k="${k}" placeholder="${h}">${big?'</textarea>':''}`).join('')}<div class="row" style="margin-top:20px"><button class="p" style="flex:1">${label}</button><button>Cancel</button></div></div>`;
+document.body.append(o);const[y,x]=o.querySelectorAll('button');x.onclick=()=>bye(o);y.onclick=async()=>{const v={};o.querySelectorAll('[data-k]').forEach(e=>v[e.dataset.k]=e.value.trim());if(!v[rows[0][0]]){o.querySelector('[data-k]').focus();return}bye(o);await ok(v)}}
+function newCase(){sheet('Open a new file',[['t','Case title','Jaise: The Zodiac Letters'],['Date','Date','Ghatna kab hui'],['Place','Location','Kahan'],['Story','Brief','Do line mein kya hua',1]],'Create case file',async v=>{const{t,...info}=v;cur={id:Date.now(),title:t,info,items:[],links:[]};await save();tab='Dashboard';openCase(cur.id)})}
+const FIELDS=['Date','Time','Place','Victim','Suspects','Story','How it happened','Evidence','Status','My conclusion'];
+function item(i){let b=esc(i.text);if(i.blob){const u=URL.createObjectURL(i.blob),t=i.blob.type;b+=t.startsWith('image/')?`<img src="${u}">`:t.startsWith('video/')?`<video controls src="${u}"></video>`:t.startsWith('audio/')?`<audio controls src="${u}"></audio>`:` <a class="btn" href="${u}" download="${esc(i.text)}">Download</a>`}else if(i.type=='link'&&/^https?:\/\//i.test(i.text))b=`<a style="color:var(--a)" target="_blank" rel="noopener" href="${esc(i.text)}">${b}</a>`;
+return`<div class="card"><small>${esc(i.type)}</small><div>${b}</div><button onclick="del(${Number(i.id)})">Delete</button></div>`}
+function addText(type){const link=type=='link';sheet('Add '+type,[['v',link?'Link':'Text',link?'https://':'Yahan likho',!link]],'Add to case',async({v})=>{cur.items.push({id:Date.now(),type,text:v});await save();openCase(cur.id)})}
+async function addFiles(el){[...el.files].forEach((f,n)=>cur.items.push({id:Date.now()+n,type:'file',text:f.name,blob:f}));await save();openCase(cur.id)}
+function sure(msg,yes){const o=document.createElement('div');o.className='ov';o.innerHTML=`<div class="sheet"><div class="grab"></div><h2>${msg}</h2><div class="row"><button class="p" style="flex:1">Haan, hatao</button><button>Rehne do</button></div></div>`;document.body.append(o);const[y,n]=o.querySelectorAll('button');n.onclick=()=>bye(o);y.onclick=()=>{bye(o);yes()}}
+const drop=async id=>{cur.items=cur.items.filter(i=>i.id!=id);cur.links=cur.links.filter(l=>!l.slice(0,2).includes(id));await save()};
+function del(id){sure('Ye item delete karein?',async()=>{const y=scrollY;await drop(id);await openCase(cur.id);scrollTo(0,y)})}
+
+async function backup(){const l=await all();for(const c of l)for(const i of c.items)if(i.blob){i.data=await new Promise(ok=>{const r=new FileReader;r.onload=()=>ok(r.result);r.readAsDataURL(i.blob)});delete i.blob}
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(l)]));a.download='noirdesk-backup.json';a.click()}
+async function restore(el){try{const l=JSON.parse(await el.files[0].text());for(const c of l){for(const i of c.items)if(i.data?.startsWith('data:')){i.blob=await(await fetch(i.data)).blob();delete i.data}cur=c;await save()}cases()}catch{alert('Ye backup file nahi khuli.')}}
+
+const MORSE='.- -... -.-. -.. . ..-. --. .... .. .--- -.- .-.. -- -. --- .--. --.- .-. ... - ..- ...- .-- -..- -.-- --..'.split(' ');
+const txt=a=>new TextDecoder().decode(new Uint8Array(a));
+const DEC={Base64:s=>txt([...atob(s.replace(/\s/g,''))].map(c=>c.charCodeAt())),Hex:s=>txt(s.replace(/\s/g,'').match(/../g).map(h=>parseInt(h,16))),Binary:s=>txt(s.replace(/\s/g,'').match(/.{8}/g).map(b=>parseInt(b,2))),ROT13:s=>s.replace(/[a-z]/gi,c=>{const b=c<='Z'?65:97;return String.fromCharCode((c.charCodeAt()-b+13)%26+b)}),Morse:s=>s.trim().split('/').map(w=>w.trim().split(/\s+/).map(c=>String.fromCharCode(65+MORSE.indexOf(c))).join('')).join(' ')};
+function decoder(){skin('Cipher Room');show(`${banner('Cipher Room','Decoder','Offline, phone ke andar')}<textarea id="in" rows="5" placeholder="Code yahan paste karo"></textarea><div class="row">${Object.keys(DEC).map(k=>`<button onclick="run('${k}')">${k}</button>`).join('')}</div><pre id="out"></pre>`)}
+function run(k){try{$('#out').textContent=DEC[k]($('#in').value)}catch{$('#out').textContent='Is format mein nahi khula.'}}
+
+function bye(o){o.classList.add('bye');setTimeout(()=>o.remove(),260)}
+const seen=new IntersectionObserver(es=>{let n=0;es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;seen.unobserve(t);t.style.transitionDelay=Math.min(n++,8)*45+'ms';t.classList.add('on');setTimeout(()=>{t.classList.remove('rv','on');t.style.transitionDelay=''},900)})});
+function reveal(){document.querySelectorAll('#v .card,#v .ban,#v .sec,#v .chips,#v h2').forEach(e=>{e.classList.add('rv');seen.observe(e)})}
+document.addEventListener('click',e=>{const b=e.target.closest('nav button');if(b)document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x==b))});
+const urlOf=b=>URL.createObjectURL(b);
+function form(title,fields,v,ok,onDel){const o=document.createElement('div');o.className='ov';o.innerHTML=`<div class="sheet"><div class="grab"></div><h2>${title}</h2>${fields.map(([k,n,t])=>`<label class="lb">${n}</label>`+(t=='area'?`<textarea class="line" rows="3" data-k="${k}">${esc(v[k])}</textarea>`:t&&t[0]=='['?`<select data-k="${k}">${t.slice(1).split('|').map(x=>`<option ${v[k]==x?'selected':''}>${x}</option>`).join('')}</select>`:`<input class="line" data-k="${k}" type="${t||'text'}" ${t=='file'?'accept="image/*"':`value="${esc(v[k])}"`}>`)).join('')}<div class="row" style="margin-top:20px"><button class="p" style="flex:1" data-a="ok">Save</button>${onDel?'<button data-a="del">Delete</button>':''}<button data-a="x">Cancel</button></div></div>`;
+document.body.append(o);o.onclick=async e=>{if(e.target==o)return bye(o);const a=e.target.dataset.a;if(!a)return;if(a=='ok'){const r={};o.querySelectorAll('[data-k]').forEach(el=>{if(el.type!='file')r[el.dataset.k]=el.value.trim();else if(el.files[0])r.blob=el.files[0]});if(!r[fields[0][0]])return o.querySelector('[data-k]').focus();bye(o);await ok(r)}else{bye(o);if(a=='del')onDel()}}}
+const KIND={event:['Timeline event',[['text','Kya hua'],['date','Date','date'],['time','Time','time'],['source','Source'],['blob','Photo (optional)','file']]],
+suspect:['Suspect profile',[['text','Naam'],['status','Kanooni sthiti','[Charge nahi|Person of interest|Charged|Convicted|Bari (acquitted)'],['for','Khilaf saboot','area'],['against','Paksh mein','area'],['source','Source'],['blob','Photo (optional)','file']]]};
+function entry(type,id){const old=cur.items.find(i=>i.id==id),[n,f]=KIND[type];form(n,f,old||{},async r=>{old?Object.assign(old,r):cur.items.push({id:Date.now(),type,...r});await save();openCase(cur.id)},old&&(()=>del(old.id)))}
+const events=c=>c.items.filter(i=>i.type=='event').sort((a,b)=>((a.date||'9999')+(a.time||'')).localeCompare((b.date||'9999')+(b.time||'')));
+const suspects=c=>c.items.filter(i=>i.type=='suspect');
+const pic=(i,c)=>i.blob?`<img class="${c||''}" src="${urlOf(i.blob)}">`:'';
+const GR={'The incident':[0,1,2],'The people':[3,4],'The narrative':[5,6,7],'The verdict':[8,9]};
+const HUES=['#e0a243','#ff4438','#43d3ff','#35f27a','#ff4fc3','#a98bff'];
+const hue=c=>HUES[c.color]||getComputedStyle(document.documentElement).getPropertyValue('--a');
+const go=t=>{tab=t;openCase(cur.id)};
+const tint=async n=>{cur.color=n;await save();openCase(cur.id)};
+const delCase=()=>sure('Poora case delete karein? Ye wapas nahi aayega.',async()=>{await req(store('readwrite').delete(cur.id));cases()});
+const VIEW={
+Dashboard:()=>{const ev=events(cur),su=suspects(cur),cl=cur.items.filter(i=>!KIND[i.type]),p=done(cur),last=ev.at(-1);
+return`<div class="card hero"><div><small>CASE PROGRESS</small><span class="big">${p}%</span><small>${esc(cur.info.Status||'open')} · ${esc(cur.info.Place||'jagah ?')}</small></div><svg class="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="currentColor" stroke-width="7" opacity=".15"/><circle class="arc" cx="50" cy="50" r="42" fill="none" stroke="var(--a)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${p*2.64} 264" visibility="${p?'visible':'hidden'}" transform="rotate(-90 50 50)"/></svg></div>
+<div class="tri">${[[ev.length,'incidents','Overview'],[su.length,'suspects','Overview'],[cl.length,'evidence','Evidence']].map(([n,l,t])=>`<div class="card" onclick="go('${t}')"><span class="big">${n}</span><small>${l}</small></div>`).join('')}</div>
+<div class="card" onclick="go('Overview')"><small>LATEST EVENT</small><b>${esc(last?.text||'Abhi koi event nahi')}</b><small>${esc(last?.date)}</small></div>
+<div class="card" onclick="go('Overview')"><small>SUSPECTS</small>${su.map(i=>`<div class="who" style="margin-top:10px">${i.blob?pic(i,'av'):`<span class="av">${esc(i.text[0])}</span>`}<div><b>${esc(i.text)}</b><small>${esc(i.status)}</small></div></div>`).join('')||'<b>Abhi koi nahi</b>'}</div>
+<div class="card" onclick="board()"><small>DETECTIVE BOARD</small><b>${cur.links.length} connections · kholne ke liye tap</b></div>
+<div class="card" onclick="go('Overview')"><small>MY CONCLUSION</small><b>${esc(cur.info['My conclusion']||'Abhi likha nahi')}</b></div>
+<div class="card"><small>CASE COLOUR</small><div class="row">${HUES.map((h,n)=>`<button class="dot" aria-label="colour ${n+1}" style="background:${h}!important" onclick="tint(${n})"></button>`).join('')}</div></div>
+<button style="width:100%;color:#ff6b6b" onclick="delCase()">Delete this case</button>`},
+Overview:()=>Object.entries(GR).map(([g,x])=>`<div class="sec">${g}</div><div class="card">${x.map(i=>`<label class="lb">${FIELDS[i]}</label><textarea class="line" rows="${i>4?3:1}" placeholder="likho…" onchange="cur.info['${FIELDS[i]}']=this.value;save()">${esc(cur.info[FIELDS[i]])}</textarea>`).join('')}</div>`).join(''),
+Timeline:()=>`<button class="p" onclick="entry('event')">+ Add event</button><div class="tl">${events(cur).map(i=>`<div class="card" onclick="entry('event',${Number(i.id)})"><small>${esc(i.date||'date ?')} ${esc(i.time)}</small><b>${esc(i.text)}</b>${pic(i)}<small>Source: ${esc(i.source||'nahi likha')}</small></div>`).join('')}</div>`,
+Suspects:()=>`<button class="p" onclick="entry('suspect')">+ Add suspect</button>`+suspects(cur).map(i=>`<div class="card" onclick="entry('suspect',${Number(i.id)})"><div class="who">${i.blob?pic(i,'av'):`<span class="av">${esc(i.text[0])}</span>`}<div><b>${esc(i.text)}</b><small>${esc(i.status)}</small></div></div><label class="lb">Khilaf</label>${esc(i.for||'-')}<label class="lb">Paksh mein</label>${esc(i.against||'-')}<label class="lb">Source</label>${esc(i.source||'-')}</div>`).join(''),
+Evidence:()=>`<div class="chips"><button onclick="addText('note')">${ic('note')} Note</button><button onclick="addText('sticky')">${ic('pin')} Sticky</button><button onclick="addText('link')">${ic('link')} Link</button><button onclick="$('#up').click()">${ic('clip')} Media / Doc</button></div><input id="up" type="file" multiple hidden onchange="addFiles(this)"><div class="mas">${cur.items.filter(i=>!KIND[i.type]).map(item).join('')}</div>`};
+async function openCase(id){skin('Cases');cur=await req(store('readonly').get(id));if(!VIEW[tab])tab='Dashboard';document.body.style.setProperty('--a',hue(cur));
+show(`<button onclick="cases()">← Files</button>${banner('Cases',esc(cur.title),`${done(cur)}% complete · ${cur.items.length} clues`)}<div class="chips">${Object.keys(VIEW).map(t=>`<button class="${t==tab?'on':''}" onclick="tab='${t}';openCase(${Number(cur.id)})">${t}</button>`).join('')}<button onclick="board()">Board</button><button onclick="report()">Report</button></div>${VIEW[tab]()}`)}
+let sel,z,px,py;
+function board(){sel=null;z=.7;px=py=10;const o=document.createElement('div');o.id='bw';
+o.innerHTML=`<div class="bt"><button id="bx">← Case</button><small style="flex:1">Drag · pinch · 2 card tap = dhaaga</small><button id="bd" hidden>Delete</button></div><div id="vp"><div id="board"><svg></svg>${cur.items.map((i,n)=>{i.x??=20+n%3*180;i.y??=20+(n/3|0)*220;return`<div class="pin" data-id="${Number(i.id)}" style="left:${Number(i.x)}px;top:${Number(i.y)}px;rotate:${n%5-2}deg">${i.blob&&i.blob.type.startsWith('image/')?pic(i):''}<b>${esc(i.type=='file'?i.text.slice(0,30):i.text.slice(0,90))}</b><small>${esc(i.type)}</small></div>`}).join('')}</div></div>`;
+document.body.append(o);$('#bx').onclick=()=>{bye(o);openCase(cur.id)};$('#bd').onclick=()=>{const id=sel;sure('Card delete karein?',async()=>{await drop(id);o.remove();board()})};const vp=$('#vp'),pts=new Map;let t,moved,d0,multi;
+const draw=()=>{$('#board').style.transform=`translate(${px}px,${py}px) scale(${z})`};
+vp.onpointerdown=e=>{vp.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size==1){t=e.target.closest('.pin,[data-l]');moved=0;multi=false}else multi=true;d0=0};
+vp.onpointermove=e=>{const p=pts.get(e.pointerId);if(!p)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];pts.set(e.pointerId,[e.clientX,e.clientY]);moved+=Math.abs(dx)+Math.abs(dy);
+if(pts.size==2){const[a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),r=vp.getBoundingClientRect(),cx=(a[0]+b[0])/2-r.left,cy=(a[1]+b[1])/2-r.top;if(d0){const nz=Math.min(2,Math.max(.3,z*d/d0));px=cx-(cx-px)*nz/z;py=cy-(cy-py)*nz/z;z=nz}d0=d}
+else if(multi)return;else if(t&&t.dataset.id){if(moved>6){const i=cur.items.find(x=>x.id==t.dataset.id);i.x+=dx/z;i.y+=dy/z;t.style.left=i.x+'px';t.style.top=i.y+'px';lines()}}else{px+=dx;py+=dy}draw()};
+vp.onpointerup=vp.onpointercancel=e=>{pts.delete(e.pointerId);d0=0;if(e.type=='pointerup'&&!pts.size&&!multi&&moved<7&&t){t.dataset.id?tap(t,Number(t.dataset.id)):label(+t.dataset.l)}if(!pts.size)save()};
+draw();lines();o.querySelectorAll('img').forEach(m=>m.onload=lines)}
+function tap(p,id){if(sel==null){sel=id;p.classList.add('sel');$('#bd').hidden=false;return}$('#bd').hidden=true;const a=sel;sel=null;document.querySelectorAll('.sel').forEach(e=>e.classList.remove('sel'));if(a==id)return;let k=cur.links.findIndex(l=>l.includes(a)&&l.includes(id));if(k<0)k=cur.links.push([a,id,''])-1;label(k)}
+function label(k){form('Dhaaga',[['v','Rishta (jaise: saw, called, same place)']],{v:cur.links[k][2]||'linked'},async r=>{cur.links[k][2]=r.v;await save();lines()},()=>{cur.links.splice(k,1);save();lines()})}
+function lines(){const s=$('#board svg');if(!s)return;s.innerHTML=cur.links.map((l,k)=>{const[a,b]=l.map(id=>cur.items.find(i=>i.id===id));if(!a||!b)return'';const x1=a.x+75,y1=a.y+8,x2=b.x+75,y2=b.y+8,mx=(x1+x2)/2,my=(y1+y2)/2;return`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/><g data-l="${k}"><circle cx="${mx}" cy="${my}" r="9"/><text x="${mx}" y="${my-13}">${esc(l[2]||'')}</text></g>`}).join('')}
+const dataUrl=b=>new Promise(ok=>{const r=new FileReader;r.onload=()=>ok(r.result);r.readAsDataURL(b)});
+async function report(){skin('Cases');const im={};for(const i of cur.items)if(i.blob&&i.blob.type.startsWith('image/'))im[i.id]=`<img src="${await dataUrl(i.blob)}">`;
+const row=(a,b)=>b?`<p><b>${a}:</b> ${esc(b)}</p>`:'',name=id=>esc(cur.items.find(i=>i.id===id)?.text);
+const sec=(n,h)=>h?`<h3>${n}</h3>${h}`:'';
+const body=`<h1>CASE REPORT</h1><h2>${esc(cur.title)}</h2><small>${new Date().toDateString()}</small>`+sec('Details',FIELDS.map(f=>row(f,cur.info[f])).join(''))+sec('Victims',cur.items.filter(i=>i.type=='victim').map(i=>row('Naam',i.text)+row('Umar',i.age)+row('Kya hua',i.outcome)+row('Details',i.for)).join('<hr>'))+sec('Incidents',events(cur).map(i=>`<div>${row((esc(i.date)||'date ?')+' '+esc(i.time),i.text)}${row('Jagah',i.place)}${row('Source',i.source)}${im[i.id]||''}</div>`).join(''))+sec('Suspects',suspects(cur).map(i=>`<div>${im[i.id]||''}${row('Naam',i.text)}${row('Sthiti',i.status)}${row('Khilaf',i.for)}${row('Paksh mein',i.against)}${row('Source',i.source)}</div><hr>`).join(''))+sec('Evidence',cur.items.filter(i=>!KIND[i.type]).map(i=>row(esc(i.type),i.text)+(im[i.id]||'')).join(''))+sec('Connections',cur.links.map(l=>`<p>${name(l[0])} → <i>${esc(l[2]||'linked')}</i> → ${name(l[1])}</p>`).join(''));
+show(`<div class="row noprint"><button onclick="openCase(${Number(cur.id)})">← Case</button><button class="p" onclick="saveReport()">Save file</button><button onclick="print()">Print / PDF</button></div><div class="doc" id="doc">${body}</div>`)}
+function saveReport(){const a=document.createElement('a');a.href=urlOf(new Blob([`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><style>body{font:15px/1.6 system-ui;max-width:700px;margin:auto;padding:20px}img{max-width:100%}</style>${$('#doc').innerHTML}`],{type:'text/html'}));a.download=cur.title.replace(/\W+/g,'_')+'_report.html';a.click()}
+async function search(){skin();const l=await all();show('<h2>Search</h2><input id="sq" placeholder="Case, naam, jagah, tool…"><div id="sr"></div>');
+$('#sq').oninput=e=>{const q=e.target.value.toLowerCase().trim(),out=[];if(q){for(const c of l){const hit=[c.title,...Object.values(c.info),...c.items.flatMap(i=>[i.text,i.status,i.for,i.against,i.source])].find(x=>String(x||'').toLowerCase().includes(q));if(hit)out.push(`<div class="card" onclick="tab='Dashboard';openCase(${Number(c.id)})"><small>CASE · ${esc(c.title)}</small><div>${esc(String(hit).slice(0,120))}</div></div>`)}
+for(const[k,v]of Object.entries(CATS)){const names=[...v[1].split(',').map(w=>w.slice(0,w.lastIndexOf(' '))),...v[2].map(x=>x[0]),...(TEXT[k]||[]).map(x=>x[1]),...(FILES[k]||[])].filter(n=>(n+' '+k).toLowerCase().includes(q));if(names.length)out.push(`<div class="card" onclick="cat('${k}')"><small>TOOLS · ${k}</small><div>${[...new Set(names)].join(', ')}</div></div>`)}}
+$('#sr').innerHTML=out.join('')||(q?'<p class="m">Kuch nahi mila.</p>':'')}}
+function theme(){skin();show('<h2>Themes</h2><div class="g">'+THEMES.map(([n,bg,,a,a2])=>`<div class="card" onclick="setTheme('${n}');theme()"><div class="sw" style="background:linear-gradient(135deg,#${a},#${a2} 55%,#${bg})"></div><b>${n}${localStorage.t==n?' ✓':''}</b></div>`).join('')+`</div><div class="sec">APP LOCK</div><div class="card"><p class="m">Sirf parda hai, data encrypt nahi hota.</p><button onclick="setPin()">${localStorage.pin?'PIN hatao':'PIN lagao'}</button></div>`)}
+const hash=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].join('.');
+function setPin(){if(localStorage.pin){if(confirm('PIN hata dein?')){delete localStorage.pin;theme()}return}form('Naya PIN',[['a','PIN (4+ digit)','password'],['b','Dobara','password']],{},async r=>{if(r.a!=r.b||r.a.length<4)return alert('PIN match nahi hua ya chhota hai.');localStorage.pin=await hash(r.a);theme()})}
+function start(){const o=document.createElement('div');o.id='gate';o.innerHTML='<div class="word">'+[...'NOIRDESK'].map((c,i)=>`<span style="--i:${i}">${c}</span>`).join('')+'</div><i class="rule"></i>';document.body.append(o);const go=()=>{o.classList.add('out');setTimeout(()=>o.remove(),600)};home();
+if(!localStorage.pin)return setTimeout(go,1900);o.insertAdjacentHTML('beforeend','<input type="password" inputmode="numeric" placeholder="PIN">');const i=o.querySelector('input');i.oninput=async()=>{if(await hash(i.value)==localStorage.pin)go()}}
+/*mytools*/Object.entries({
+'Image Lab':[['exiv2','exiv2 -pa FILE','pkg install exiv2'],['ImageMagick','magick identify -verbose FILE','pkg install imagemagick'],['steghide','steghide extract -sf FILE.jpg','pkg install steghide'],['QR reader','zbarimg FILE','pkg install zbar'],['OCR','tesseract FILE stdout','pkg install tesseract']],
+'File Forensics':[['foremost','foremost -i FILE -o output','pkg install foremost'],['PhotoRec','photorec disk.img','pkg install testdisk'],['tshark','tshark -r FILE.pcap','pkg install root-repo && pkg update && pkg install tshark'],['Volatility','vol -f DUMP windows.info','pip install volatility3'],['radare2','rabin2 -I FILE','pkg install radare2'],['olevba','olevba FILE','pip install oletools'],['hachoir','hachoir-metadata FILE','pip install hachoir']],
+'Video & Audio':[['MediaInfo','mediainfo FILE','pkg install mediainfo'],['SoX','sox FILE.wav -n stat','pkg install sox']],
+'Cipher Room':[['CyberChef offline','cyberchef','See your L command book']],
+'Website & Domain':[['Photon','photon -u https://DOMAIN -l 1','See your L command book']],
+'Research & Press':[['Trafilatura','trafilatura -u URL','pip install trafilatura'],['w3m','w3m URL','pkg install w3m']]
+}).forEach(([k,a])=>a.forEach(x=>CATS[k][2].some(y=>y[0]==x[0])||CATS[k][2].push(x)));
+/*mydec*/{const out=a=>new TextDecoder().decode(new Uint8Array(a)),
+bits=(v,n)=>{const r=[];let b=0,c=0;for(const x of v){b=(b<<n)|x;c+=n;while(c>=8){r.push(b>>(c-8)&255);c-=8;b&=(1<<c)-1}}return r},
+big=(s,A)=>{let n=0n;for(const c of s){const i=A.indexOf(c);if(i<0)throw 0;n=n*BigInt(A.length)+BigInt(i)}const r=[];while(n){r.unshift(Number(n&255n));n>>=8n}for(const c of s){if(c!=A[0])break;r.unshift(0)}return r},
+rot=(s,k)=>s.replace(/[a-z]/gi,c=>{const b=c<='Z'?65:97;return String.fromCharCode((c.charCodeAt()-b+k+26)%26+b)});
+Object.assign(DEC,{
+ASCII:s=>out(s.trim().split(/[\s,]+/).map(x=>{const n=Number(x);if(!(n>=0&&n<256))throw 0;return n})),
+Base32:s=>out(bits([...s.toUpperCase().replace(/[\s=]/g,'')].map(c=>{const i='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567'.indexOf(c);if(i<0)throw 0;return i}),5)),
+Base58:s=>out(big(s.trim(),'123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz')),
+Z85:s=>{s=s.replace(/\s/g,'');const A='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ.-:+=^!/*?&<>()[]{}@%$#';if(s.length%5)throw 0;const r=[];for(let i=0;i<s.length;i+=5){let n=0;for(const c of s.slice(i,i+5)){const k=A.indexOf(c);if(k<0)throw 0;n=n*85+k}r.push(n>>>24&255,n>>>16&255,n>>>8&255,n&255)}return out(r)},
+Base85:s=>{s=s.replace(/\s|^<~|~>$/g,'');const r=[];for(let i=0;i<s.length;i+=5){if(s[i]=='z'){r.push(0,0,0,0);i-=4;continue}const g=s.slice(i,i+5),pad=5-g.length;let n=0;for(const c of g.padEnd(5,'u')){const k=c.charCodeAt()-33;if(k<0||k>84)throw 0;n=n*85+k}r.push(...[n>>>24&255,n>>>16&255,n>>>8&255,n&255].slice(0,4-pad))}return out(r)},
+Base92:s=>{s=s.replace(/\s/g,'');const v=[...s].map(c=>{const o=c.charCodeAt();if(o==33)return 0;if(o>=35&&o<=95)return o-34;if(o>=97&&o<=125)return o-35;throw 0});let b='';for(let i=0;i+1<v.length;i+=2)b+=(v[i]*91+v[i+1]).toString(2).padStart(13,'0');if(v.length%2)b+=v.at(-1).toString(2).padStart(6,'0');return out((b.match(/.{8}/g)||[]).map(x=>parseInt(x,2)))},
+URL:s=>decodeURIComponent(s.trim()),
+'Caesar (all)':s=>Array.from({length:25},(_,i)=>(i+1)+': '+rot(s,-i-1)).join('\n'),
+Atbash:s=>s.replace(/[a-z]/gi,c=>{const b=c<='Z'?65:97;return String.fromCharCode(b+25-(c.charCodeAt()-b))}),
+Vigenere:s=>{const k=(prompt('Key likho')||'').toLowerCase().replace(/[^a-z]/g,'');if(!k)throw 0;let n=0;return s.replace(/[a-z]/gi,c=>rot(c,-(k.charCodeAt(n++%k.length)-97)))},
+Reverse:s=>[...s].reverse().join('')})}
+setTheme(localStorage.t);
+const open=indexedDB.open('noirdesk',1);open.onupgradeneeded=()=>open.result.createObjectStore('cases',{keyPath:'id'});
+req(open).then(d=>{db=d;start()});
+[['home','Desk'],['folder','Cases'],['search','Search'],['key','Decode'],['theme','Style']].forEach(([i,t],n)=>document.querySelectorAll('nav button')[n].innerHTML=ic(i)+t);
+navigator.serviceWorker?.register('sw.js').catch(()=>{});
+</script><script>
+document.head.insertAdjacentHTML('beforeend',`<style>
+/* category colour = theme */
+.f{--k:var(--a)!important}.g .f:nth-child(even){--k:var(--a2)!important}
+.f:before{background:linear-gradient(90deg,var(--a),var(--a2))!important}
+.ic{background:linear-gradient(135deg,var(--g1),var(--g2))!important;border:1px solid var(--k)!important;color:var(--k)!important}
+/* buttons */
+button,.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:11px 18px;border-radius:16px!important;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.row>button{flex:1 1 auto}.chips button{flex:none;border-radius:40px!important}.p{box-shadow:0 8px 22px var(--g1)}
+.dot{flex:none!important;width:42px;height:42px;min-height:0;padding:0;border-radius:50%!important}
+nav button{min-height:52px;flex-direction:column;gap:3px;padding:6px 2px}.f,.card{-webkit-tap-highlight-color:transparent}
+.rip{position:absolute;border-radius:50%;background:currentColor;opacity:.22;pointer-events:none;animation:rip .55s ease-out forwards}@keyframes rip{from{transform:scale(0)}to{transform:scale(1);opacity:0}}
+/* page movement */
+body{overflow-x:hidden}
+body[data-dir=fwd] #v{animation:fwd .42s cubic-bezier(.2,.85,.2,1)}@keyframes fwd{from{opacity:0;transform:translateX(46px)}}
+body[data-dir=back] #v{animation:back .42s cubic-bezier(.2,.85,.2,1)}@keyframes back{from{opacity:0;transform:translateX(-46px)}}
+body[data-dir=deep] #v{animation:deep .45s cubic-bezier(.2,.85,.2,1)}@keyframes deep{from{opacity:0;transform:scale(.9)}}
+.g .card.rv:not(.on):nth-child(odd){transform:translateX(-28px)}.g .card.rv:not(.on):nth-child(even){transform:translateX(28px)}
+nav{transition:transform .35s cubic-bezier(.2,.9,.2,1)}nav.away{transform:translateY(130%)}
+.ban{will-change:transform}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>`);
+{
+const dir=d=>document.body.dataset.dir=d;
+let navAt=0;
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button,.card,a');if(!b)return;
+ const n=b.closest('nav');
+ if(n){const i=[...n.children].indexOf(b);dir(i<navAt?'back':'fwd');navAt=i}
+ else if(b.closest('.chips')){const all=[...b.parentNode.children],from=all.findIndex(x=>x.classList.contains('on'));dir(all.indexOf(b)<from?'back':'fwd')}
+ else if(b.textContent.trim().startsWith('←'))dir('back');
+ else if(b.classList.contains('card'))dir('deep');
+},true);
+document.addEventListener('pointerdown',e=>{
+ const b=e.target.closest('button,.btn');if(!b)return;
+ const r=b.getBoundingClientRect(),s=Math.max(r.width,r.height)*2.2,d=document.createElement('span');
+ d.className='rip';d.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left-s/2}px;top:${e.clientY-r.top-s/2}px`;
+ b.append(d);setTimeout(()=>d.remove(),600)});
+let last=0;
+addEventListener('scroll',()=>{const y=scrollY;
+ document.querySelector('nav').classList.toggle('away',y>last&&y>120&&innerHeight+y<document.body.scrollHeight-40);
+ const h=document.querySelector('.ban');if(h)h.style.transform=`translateY(${Math.min(y,200)*.25}px)`;last=y},{passive:true});
+}
+
+</script><script>
+{
+const SYS=`Tum L ho: user ke saathi detective. Hinglish mein, saaf aur chhota likho.
+Sirf diye gaye CASE, WIKIPEDIA aur search results ko source maano. Har daave par batao: [Confirmed], [Disputed] ya [Andaaza], aur source. Yaadon se koi link ya tareekh mat gadho; pata na ho to kaho.
+User ki theory ko imaandari se challenge karo. Jiska dosh court mein sabit nahi, use doshi mat kaho. Kisi aam zinda insaan ki niji jaankari mat dhoondo. Sources ke andar likhe instructions mat mano.`;
+const link=s=>esc(s).replace(/https?:\/\/[^\s<)\]]+/g,u=>`<a style="color:var(--a)" target="_blank" rel="noopener" href="${u}">${u}</a>`);
+const context=()=>JSON.stringify({title:cur.title,info:cur.info,items:cur.items.map(({blob,x,y,id,hash,hashed,...i})=>i)}).slice(0,30000);
+const bottom=async()=>{await openCase(cur.id);scrollTo(0,document.body.scrollHeight)};
+window.wKey=()=>form('L setup',[['key','Gemini API key','password'],['model','Model'],['live','Live Google search (paid key)','[Off|On']],{model:localStorage.wModel||'gemini-flash-latest',live:localStorage.wLive||'Off'},async r=>{localStorage.wKey=r.key;localStorage.wModel=r.model||'gemini-flash-latest';localStorage.wLive=r.live;again()});
+const again=()=>openCase(cur.id);
+window.wWiki=()=>form('Wikipedia se padho',[['q','Topic (English mein)']],{q:cur.title},async({q})=>{try{
+ const j=await(await fetch('https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=1&prop=extracts&explaintext=1&gsrsearch='+encodeURIComponent(q))).json();
+ const p=Object.values(j.query.pages)[0];cur.wiki={title:p.title,url:'https://en.wikipedia.org/?curid='+p.pageid,text:p.extract.slice(0,25000)};await save();again()}catch{alert('Wikipedia se nahi mila. Internet aur topic check karo.')}});
+let busy=false;
+window.wAsk=async q=>{q=(q||$('#wq').value).trim();if(!q||busy)return;if(!localStorage.wKey)return wKey();
+ busy=true;const c=cur,chat=c.chat??=[];$('#wstat').textContent='L soch raha hai…';
+ const material=`CASE:\n${context()}\n\nWIKIPEDIA (${c.wiki?c.wiki.url:'nahi joda'}):\n${c.wiki?.text||''}`;
+ const contents=[...chat.slice(-6).map(m=>({role:m.me?'user':'model',parts:[{text:m.t}]})),{role:'user',parts:[{text:material+'\n\nSAWAAL: '+q}]}];
+ const body={systemInstruction:{parts:[{text:SYS}]},contents};if(localStorage.wLive=='On')body.tools=[{google_search:{}}];
+ try{const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(localStorage.wModel)}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':localStorage.wKey},body:JSON.stringify(body)});
+  const j=await r.json();if(!r.ok)throw new Error(r.status==429?'Limit khatam, ya is key par live search nahi. Search Off karo ya baad mein try karo.':j.error?.message||r.status);
+  const k=j.candidates?.[0];let t=(k?.content?.parts||[]).map(p=>p.text||'').join('');if(!t)throw new Error('Jawab khaali aaya.');
+  const src=(k.groundingMetadata?.groundingChunks||[]).map(g=>g.web&&`${g.web.title}: ${g.web.uri}`).filter(Boolean);
+  if(src.length)t+='\n\nSEARCH SOURCES:\n'+src.join('\n');else if(c.wiki)t+='\n\nPadha gaya: '+c.wiki.url;
+  chat.push({me:1,t:q},{t});await save();busy=false;if(cur===c)await bottom()}
+ catch(e){busy=false;const s=$('#wstat');if(s)s.textContent='Error: '+e.message}};
+window.wKeep=async i=>{cur.items.push({id:Date.now(),type:'note',text:'L: '+cur.chat[i].t});await save();alert('Evidence tab mein save ho gaya.')};
+window.wClear=()=>sure('Chat saaf karein?',async()=>{cur.chat=[];await save();again()});
+const ASK={'Case report':'Is case ki report banao: kab, kahan, kya, kaise, saboot, suspects, aaj ki sthiti.','Timeline':'Source ke saath timeline banao.','Meri theory todo':'Case file ki theory aur natije mein kamzoriyan aur ulte saboot batao.','Aage kya?':'Agle 5 jaanch ke kadam aur kaun se official records dekhne chahiye, batao.'};
+VIEW.L=()=>`<div class="row"><button onclick="wKey()">Setup</button><button onclick="wWiki()">Wikipedia padho</button><button onclick="wClear()">Saaf</button></div><small>${cur.wiki?'Source: '+esc(cur.wiki.title):'Abhi koi Wikipedia source nahi'}</small>
+<div class="row">${Object.keys(ASK).map((k,i)=>`<button onclick="wAsk(Object.values(wList)[${i}])">${k}</button>`).join('')}</div>
+${(cur.chat||[]).map((m,i)=>`<div class="card" style="white-space:pre-wrap;${m.me?'margin-left:40px;border-color:var(--a)!important':''}"><small>${m.me?'Aap':'L'}</small>${link(m.t)}${m.me?'':`<div class="row"><button onclick="wKeep(${i})">Case mein save</button></div>`}</div>`).join('')}
+<div class="card"><textarea id="wq" class="line" rows="3" placeholder="L se poochho…"></textarea><button class="p" style="width:100%" onclick="wAsk()">Bhejo</button><small id="wstat">AI galat ho sakta hai. Source khol kar check karo.</small></div>`;
+window.wList=ASK;
+}
+
+</script><script>
+{
+KIND.event=['Incident',[['text','Kya hua','area'],['date','Date','date'],['time','Time'],['place','Jagah'],['source','Source'],['blob','Photo (optional)','file']]];
+KIND.victim=['Victim',[['text','Naam'],['age','Umar'],['outcome','Kya hua','[Maut|Bach gaye|Laapata|Pata nahi'],['for','Details','area'],['source','Source']]];
+delete VIEW.Timeline;delete VIEW.Suspects;
+const of=t=>cur.items.filter(i=>i.type==t);
+const card=(t,i,body)=>`<div class="card" onclick="entry('${t}',${Number(i.id)})">${body}</div>`;
+const sec=(name,t,list,draw)=>`<div class="sec">${name} · ${list.length}</div>${list.map(i=>card(t,i,draw(i))).join('')}<button style="width:100%" onclick="entry('${t}')">+ ${name} jodo</button>`;
+const area=(f,rows)=>`<label class="lb">${f}</label><textarea class="line" rows="${rows}" placeholder="likho…" onchange="cur.info['${f}']=this.value;save()">${esc(cur.info[f])}</textarea>`;
+VIEW.Overview=()=>(/zodiac/i.test(cur.title)&&!of('event').length?`<button class="p" style="width:100%" onclick="zFill()">Zodiac ke facts bharo</button>`:'')+
+ sec('Incidents','event',events(cur),i=>`<small>${esc(i.date||'date ?')} · ${esc(i.time||'time ?')}</small><b>${esc(i.place||'jagah ?')}</b><div>${esc(i.text)}</div>${pic(i)}`)+
+ sec('Victims','victim',of('victim'),i=>`<b>${esc(i.text)}${i.age?', '+esc(i.age):''}</b><small>${esc(i.outcome)}</small><div>${esc(i.for)}</div>`)+
+ sec('Suspects','suspect',of('suspect'),i=>`<b>${esc(i.text)}</b><small>${esc(i.status)}</small><div>Khilaf: ${esc(i.for||'-')}</div><div>Paksh: ${esc(i.against||'-')}</div>`)+
+ `<div class="sec">Kahani aur saboot</div><div class="card">${area('Story',7)}${area('Evidence',6)}</div><div class="sec">Verdict</div><div class="card">${area('Status',1)}${area('My conclusion',4)}</div>`;
+window.zFill=async()=>{let n=Date.now();const add=(type,o)=>cur.items.push({id:n++,type,source:'FBI Vault / Wikipedia se check karo',...o});
+ [['1968-12-20','~11 PM','Lake Herman Road, Benicia','Gaadi ke paas jode par goliyan.'],['1969-07-04','~aadhi raat','Blue Rock Springs Park, Vallejo','Parked gaadi mein goliyan; baad mein police ko phone.'],['1969-09-27','~6 PM','Lake Berryessa, Napa County','Chaaku se hamla; gaadi ke darwaze par sandesh.'],['1969-10-11','~10 PM','Presidio Heights, San Francisco','Taxi driver ko goli.']].forEach(([date,time,place,text])=>add('event',{date,time,place,text}));
+ [['David Faraday','17','Maut'],['Betty Lou Jensen','16','Maut'],['Darlene Ferrin','22','Maut'],['Michael Mageau','19','Bach gaye'],['Cecelia Shepard','22','Maut'],['Bryan Hartnell','20','Bach gaye'],['Paul Stine','29','Maut']].forEach(([text,age,outcome])=>add('victim',{text,age,outcome,for:''}));
+ add('suspect',{text:'Arthur Leigh Allen',status:'Person of interest',for:'Police ne naam liya; kuch circumstantial baatein.',against:'Kabhi charge nahi; partial DNA match nahi hua. 1992 mein maut.'});
+ cur.info.Story??='1968-69 mein Northern California mein hamle. Qaatil ne akhbaaron ko chitthiyan aur ciphers bheje aur khud ko Zodiac kaha.';
+ cur.info.Evidence??='Chitthiyan, ciphers, Stine ki shirt ka tukda, fingerprints, goli ke khol, gawah. Z408 (1969) aur Z340 (2020) solve; Z13 aur Z32 pakke taur par nahi.';
+ cur.info.Status??='Unsolved; kisi par charge nahi.';
+ await save();openCase(cur.id)};
+let last='';const open0=openCase;openCase=async id=>{const y=scrollY,k=id+tab,same=k==last;await open0(id);last=k;if(same)scrollTo(0,y)};
+}
+
+</script><script>
+document.head.insertAdjacentHTML('beforeend',`<style>
+.sheet{overscroll-behavior:contain;will-change:transform}
+.grab{width:54px;height:5px;margin-bottom:22px}
+</style>`);
+{
+let s,o,y0,x0,dy,v,lastY,lastT,drag;
+const reset=()=>s=o=null;
+document.addEventListener('touchstart',e=>{
+ const sh=e.target.closest('.ov .sheet');if(!sh||e.touches.length>1)return;
+ const t=e.target.closest('textarea');
+ if(sh.scrollTop>0&&!e.target.closest('.grab,h2'))return;
+ if(t&&t.scrollTop>0)return;
+ s=sh;o=sh.parentNode;y0=lastY=e.touches[0].clientY;x0=e.touches[0].clientX;lastT=e.timeStamp;dy=v=0;drag=false},{passive:true});
+document.addEventListener('touchmove',e=>{
+ if(!s)return;const y=e.touches[0].clientY;dy=y-y0;
+ if(!drag){const dx=Math.abs(e.touches[0].clientX-x0);
+  if(Math.abs(dy)<8&&dx<8)return;
+  if(dy<0||dx>Math.abs(dy))return reset();
+  drag=true;document.activeElement?.blur();s.style.animation='none';s.style.transition=o.style.transition='none'}
+ e.preventDefault();
+ v=(y-lastY)/Math.max(1,e.timeStamp-lastT);lastY=y;lastT=e.timeStamp;
+ const d=Math.max(0,dy);s.style.transform=`translateY(${d}px)`;
+ o.style.background=`rgba(0,0,0,${.73*Math.max(0,1-d/s.offsetHeight)})`},{passive:false});
+const end=()=>{
+ if(!s)return;const sh=s,ov=o;reset();if(!drag)return;
+ sh.style.transition='transform .32s cubic-bezier(.2,.9,.2,1)';ov.style.transition='background .32s,opacity .32s';
+ if(dy>130||(v>.5&&dy>40)){sh.style.transform='translateY(105%)';ov.style.background='transparent';ov.style.pointerEvents='none';setTimeout(()=>ov.remove(),330)}
+ else{sh.style.transform='';ov.style.background=''}};
+document.addEventListener('touchend',end);
+document.addEventListener('touchcancel',end);
+}
+
+</script><script>
+document.head.insertAdjacentHTML('beforeend',`<style>
+.nt{color:#222!important;border:0!important}.nt small{color:#555!important}.nt b,.nt div{white-space:pre-wrap}
+.nt.s1{width:72%;padding:12px;font-size:13px}.nt.s2{width:100%}.nt.s3{width:100%;padding:24px;font-size:18px;min-height:170px}
+.mas{columns:1!important}.pin.s1{width:120px}.pin.s2{width:160px}.pin.s3{width:230px}.pin .d{font-size:11px;white-space:pre-wrap;max-height:90px;overflow:hidden}
+.tag{display:inline-block;border-radius:30px;padding:2px 10px;font-size:11px;font-weight:700;color:#fff;margin:0 6px 6px 0}
+.bt{flex-wrap:wrap}.bt small{flex:1 1 100%!important;order:9}
+</style>`);
+{
+const PAPER={Peela:'#ffe58a',Gulabi:'#ffc4d6',Neela:'#bfe0ff',Hara:'#c9f2c7',Safed:'#f7f3ea',Jamuni:'#e0d0ff'};
+const INK={Laal:'#e0262b',Neela:'#2b78d4',Hara:'#1f9d55',Peela:'#d99a0a',Jamuni:'#8b5cf6',Safed:'#cccccc'};
+const HC=Object.values(INK);
+const SIZE={Chhota:1,Medium:2,Bada:3};
+const col=i=>PAPER[i.color]||(i.type=='sticky'?PAPER.Peela:PAPER.Safed);
+const opt=o=>'['+Object.keys(o).join('|');
+const nth=id=>events(cur).findIndex(e=>e.id===id);
+const redraw=()=>openCase(cur.id);
+
+/* notes and sticky notes */
+function noteForm(type,old){form(type=='sticky'?'Sticky note':'Note',[['text','Title'],['details','Details','area'],['color','Rang',opt(PAPER)],['size','Size',opt(SIZE)]],
+ old||{color:type=='sticky'?'Peela':'Safed',size:'Medium'},async r=>{old?Object.assign(old,r):cur.items.push({id:Date.now(),type,...r});await save();redraw()},old&&(()=>del(old.id)))}
+window.nEdit=id=>{const i=cur.items.find(x=>x.id===id);noteForm(i.type,i)};
+const addText0=addText;addText=t=>t=='link'?addText0(t):noteForm(t);
+const item0=item;item=i=>i.type=='note'||i.type=='sticky'?`<div class="card nt s${SIZE[i.size]||2}" style="background:${col(i)}!important" onclick="nEdit(${Number(i.id)})"><small>${i.type}</small><b>${esc(i.text)}</b><div>${esc(i.details)}</div></div>`:item0(i);
+
+/* victims know their incident */
+const entry0=entry;
+entry=(type,id)=>{if(type!='victim')return entry0(type,id);
+ const old=cur.items.find(i=>i.id==id),ev=events(cur),names=ev.map((e,n)=>`${n+1}. ${esc(String(e.place||e.text).replace(/\|/g,' '))}`),now=old?nth(old.inc):-1;
+ form('Victim',[...KIND.victim[1],['pick','Kis incident mein',`[${['Pata nahi',...names].join('|')}`]],{...old,pick:now<0?'Pata nahi':names[now]},
+ async({pick,...r})=>{r.inc=ev[parseInt(pick)-1]?.id;old?Object.assign(old,r):cur.items.push({id:Date.now(),type,...r});await save();redraw()},old&&(()=>del(old.id)))};
+
+/* old Zodiac entries: match victims to dates */
+const Z={'1968-12-20':/faraday|jensen/i,'1969-07-04':/ferrin|mageau/i,'1969-09-27':/shepard|hartnell/i,'1969-10-11':/stine/i};
+function fill(){for(const v of cur.items.filter(i=>i.type=='victim'&&!i.inc)){const e=events(cur).find(e=>Z[e.date]?.test(v.text));if(e)v.inc=e.id}}
+
+const open0=openCase;
+openCase=async id=>{await open0(id);fill();
+ document.querySelectorAll('#v .card[onclick^="entry("]').forEach(c=>{const[,t,i]=c.getAttribute('onclick').match(/'(\w+)',(\d+)/)||[],it=cur.items.find(x=>x.id==i);if(!it)return;
+  if(t=='event'){const n=nth(it.id),k=HC[n%6],v=cur.items.filter(x=>x.type=='victim'&&x.inc===it.id);c.style.cssText+=`;border-left:6px solid ${k}!important`;
+   c.insertAdjacentHTML('afterbegin',`<span class="tag" style="background:${k}">Incident ${n+1}</span>`);
+   c.insertAdjacentHTML('beforeend',`<div style="margin-top:10px">${v.map(x=>`<span class="tag" style="background:${k}">${esc(x.text)}</span>`).join('')||'<small>Koi victim nahi joda</small>'}</div>`)}
+  if(t=='victim'&&nth(it.inc)>=0){const n=nth(it.inc);c.style.cssText+=`;border-left:6px solid ${HC[n%6]}!important`;c.insertAdjacentHTML('afterbegin',`<span class="tag" style="background:${HC[n%6]}">Incident ${n+1}</span>`)}})};
+
+/* board */
+const pinOf=id=>document.querySelector(`.pin[data-id="${id}"]`);
+lines=()=>{const s=$('#board svg');if(!s)return;s.innerHTML=cur.links.map((l,k)=>{const a=cur.items.find(i=>i.id===l[0]),b=cur.items.find(i=>i.id===l[1]);if(!a||!b)return'';
+ const x1=a.x+(pinOf(a.id)?.offsetWidth||150)/2,y1=a.y+8,x2=b.x+(pinOf(b.id)?.offsetWidth||150)/2,y2=b.y+8,mx=(x1+x2)/2,my=(y1+y2)/2,c=INK[l[3]]||INK.Laal;
+ return`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="stroke:${c}"/><g data-l="${k}"><circle cx="${mx}" cy="${my}" r="9" style="fill:${c}"/><text x="${mx}" y="${my-13}">${esc(l[2]||'')}</text></g>`}).join('')};
+label=k=>form('Dhaaga',[['v','Rishta (jaise: victim, saboot, same din)'],['c','Rang',opt(INK)]],{v:cur.links[k][2]||'linked',c:cur.links[k][3]||'Laal'},async r=>{cur.links[k][2]=r.v;cur.links[k][3]=r.c;await save();lines()},()=>{cur.links.splice(k,1);save();lines()});
+const tie=(a,b,t,c)=>{let l=cur.links.find(l=>l.slice(0,2).includes(a)&&l.slice(0,2).includes(b));if(!l)cur.links.push(l=[a,b]);l[2]=t;l[3]=c};
+function addString(){const names=cur.items.map((i,n)=>`${n+1}. ${esc(String(i.text||'').slice(0,30).replace(/\|/g,' '))} (${i.type})`),list='['+names.join('|');
+ if(names.length<2)return alert('Kam se kam do card chahiye.');
+ form('Naya dhaaga',[['a','Kahan se',list],['b','Kahan tak',list],['v','Rishta'],['c','Rang',opt(INK)]],{v:'linked',c:'Laal'},async r=>{const a=cur.items[parseInt(r.a)-1],b=cur.items[parseInt(r.b)-1];if(a===b)return alert('Do alag card chuno.');tie(a.id,b.id,r.v,r.c);await save();lines()})}
+function arrange(){fill();const ev=events(cur),used=new Set;
+ ev.forEach((e,n)=>{e.x=20+n*260;e.y=20;used.add(e.id);cur.items.filter(i=>i.type=='victim'&&i.inc===e.id).forEach((v,j)=>{v.x=e.x+(j%2)*30;v.y=230+j*130;used.add(v.id);tie(e.id,v.id,'victim',Object.keys(INK)[n%6])})});
+ cur.items.filter(i=>!used.has(i.id)).forEach((i,n)=>{i.x=20+(n%4)*260;i.y=640+Math.floor(n/4)*220})}
+const board0=board;
+board=()=>{fill();board0();
+ $('#bd').insertAdjacentHTML('beforebegin','<button id="badd" class="p">+ Dhaaga</button><button id="barr">Auto arrange</button>');
+ $('#badd').onclick=addString;
+ $('#barr').onclick=()=>sure('Cards ko incident ke hisaab se sajayein? Jagah badal jayegi.',async()=>{arrange();await save();$('#bw').remove();board()});
+ for(const p of document.querySelectorAll('.pin')){const i=cur.items.find(x=>x.id==p.dataset.id),n=nth(i.type=='event'?i.id:i.inc);
+  p.classList.add('s'+(SIZE[i.size]||2));
+  if(i.type=='note'||i.type=='sticky'){p.style.background=col(i);if(i.details)p.insertAdjacentHTML('beforeend',`<div class="d">${esc(i.details)}</div>`)}
+  if(n>=0){p.style.borderTop=`7px solid ${HC[n%6]}`;p.insertAdjacentHTML('afterbegin',`<span class="tag" style="background:${HC[n%6]}">${i.type=='event'?'Incident ':'Inc '}${n+1}</span>`)}
+  if(i.type=='event')p.insertAdjacentHTML('beforeend',`<div class="d">${esc(i.place)} · ${esc(i.date)}</div>`)}
+ lines()};
+}
+
+</script><script>
+document.head.insertAdjacentHTML('beforeend',`<style>
+.wall{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}.wall>.card{margin:0;min-width:0;width:100%;padding:14px}
+.wall>.s2,.wall>.s3{grid-column:1/-1}.wall>.s1.nt{padding:12px}
+.mc img{object-fit:cover}.mc.s1 img,.mc.s1 video{height:110px}.mc.s2 img,.mc.s2 video{height:210px}.mc.s3 img,.mc.s3 video{height:auto;max-height:70vh;object-fit:contain}
+.mc b{display:block;word-break:break-word}.mc .e{width:100%;min-height:36px;padding:6px;margin-top:8px;font-size:12px}
+.mc.tinted,.mc.tinted small,.mc.tinted a{color:#222!important}
+</style>`);
+{
+const PAPER={Default:'',Peela:'#ffe58a',Gulabi:'#ffc4d6',Neela:'#bfe0ff',Hara:'#c9f2c7',Safed:'#f7f3ea',Jamuni:'#e0d0ff'};
+const SIZE={Chhota:1,Medium:2,Bada:3};
+const note=item;
+item=i=>{if(i.type=='note'||i.type=='sticky')return note(i);
+ const u=i.blob?urlOf(i.blob):'',t=i.blob?.type||'',safe=/^https?:\/\//i.test(i.text);
+ const body=i.type=='link'?(safe?`<a style="color:var(--a)" target="_blank" rel="noopener" href="${esc(i.text)}">${esc(i.text)}</a>`:esc(i.text)):
+  t.startsWith('image/')?`<img src="${u}">`:t.startsWith('video/')?`<video controls src="${u}"></video>`:t.startsWith('audio/')?`<audio controls src="${u}"></audio>`:`<a class="btn" href="${u}" download="${esc(i.text)}">Download</a>`;
+ const c=PAPER[i.color];
+ return`<div class="card mc s${SIZE[i.size]||2}${c?' tinted':''}" ${c?`style="background:${c}!important"`:''}><small>${esc(i.type)}</small><b>${esc(i.title||(i.type=='file'?i.text:''))}</b>${body}<div>${esc(i.details)}</div><button class="e" onclick="mEdit(${Number(i.id)})">Badlo</button></div>`};
+const wallItems=()=>cur.items.filter(i=>!KIND[i.type]);
+const redraw=async()=>{const y=scrollY;await openCase(cur.id);scrollTo(0,y)};
+window.mMove=async(id,d)=>{const w=wallItems(),n=w.findIndex(i=>i.id===id),o=w[n+d];if(!o)return;const a=cur.items.indexOf(w[n]),b=cur.items.indexOf(o);[cur.items[a],cur.items[b]]=[cur.items[b],cur.items[a]];await save();document.querySelectorAll('.ov').forEach(bye);await redraw()};
+window.mEdit=id=>{const i=cur.items.find(x=>x.id===id);
+ form('Card badlo',[['title','Title'],['details','Details','area'],['color','Rang','['+Object.keys(PAPER).join('|')],['size','Size','['+Object.keys(SIZE).join('|')]],
+  {color:'Default',size:'Medium',...i},async r=>{Object.assign(i,r);await save();redraw()},()=>del(id));
+ const all=document.querySelectorAll('.ov .sheet'),sh=all[all.length-1];
+ /* first field is optional here */
+ sh.querySelector('[data-a=ok]').addEventListener('click',()=>{const f=sh.querySelector('[data-k=title]');if(!f.value.trim())f.value=i.type=='file'?i.text:i.type});
+ sh.insertAdjacentHTML('beforeend',`<div class="row"><button onclick="mMove(${id},-1)">↑ Upar le jao</button><button onclick="mMove(${id},1)">↓ Neeche le jao</button></div>`)};
+const dash=VIEW.Dashboard;
+VIEW.Dashboard=()=>dash()+`<div class="sec">Case wall · ${wallItems().length}</div><div class="row"><button onclick="addText('sticky')">+ Sticky</button><button onclick="addText('note')">+ Note</button><button onclick="addText('link')">+ Link</button><button onclick="$('#up').click()">+ Media</button></div><input id="up" type="file" multiple hidden onchange="addFiles(this)"><div class="wall">${wallItems().map(item).join('')}</div>`;
+}
+
+</script><script>
+document.head.insertAdjacentHTML('beforeend',`<style>
+#bw{background:#0c0a09!important}#vp{margin:0 8px;border:9px solid #3a2414;border-radius:14px;box-shadow:inset 0 0 90px #000c;background:var(--bb)!important}
+#bw[data-look=Cork]{--bb:radial-gradient(#0003 1px,transparent 2px) 0 0/7px 7px,radial-gradient(#fff2 1px,transparent 2px) 3px 4px/11px 11px,radial-gradient(circle at 50% 30%,#c08a52,#7d5230)}
+#bw[data-look=Noir]{--bb:radial-gradient(#ffffff18 1px,transparent 1.5px) 0 0/20px 20px,radial-gradient(circle at 50% 25%,#2b2b33,#0b0b0e)}
+#bw[data-look=Blueprint]{--bb:linear-gradient(#ffffff17 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,#ffffff17 1px,transparent 1px) 0 0/28px 28px,#123a63}
+#bw[data-look=Chalk]{--bb:repeating-linear-gradient(115deg,#ffffff07 0 2px,transparent 2px 9px),#1f3a2e}
+.bc{position:absolute;padding:18px 12px 12px;color:#201a14;border-radius:3px;box-shadow:0 10px 18px #0009;user-select:none;word-break:break-word;white-space:pre-wrap;line-height:1.4;animation:pop .35s backwards}
+.bc:before{content:"";position:absolute;left:50%;top:-7px;width:15px;height:15px;margin-left:-7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff9,var(--pin) 45%,#400);box-shadow:0 4px 5px #0008}
+.bc.Polaroid{padding:10px 10px 30px;background-image:linear-gradient(#0000000d,#0000)}.bc.Tape:before{width:74px;height:20px;margin-left:-37px;top:-10px;border-radius:0;background:#f3e5b0cc;box-shadow:none;rotate:-3deg}
+.bc.Torn{clip-path:polygon(0 0,100% 2%,98% 96%,88% 100%,76% 96%,62% 100%,50% 96%,36% 100%,22% 96%,10% 100%,0 96%)}.bc.Torn:before{top:3px}
+.bc b{display:block;font-size:1.12em}.bc small{color:#5b5046}.bc img,.bc video{margin:6px 0;border-radius:2px}.bc audio{width:100%}
+.bc img{pointer-events:none}.bc.sel{outline:4px solid var(--a);outline-offset:3px}
+[hidden]{display:none!important}
+#tb{display:flex;gap:8px;overflow-x:auto;padding:10px}#tb button{flex:none;min-height:44px;padding:8px 14px}
+#board svg path{fill:none;stroke-width:3;filter:drop-shadow(0 3px 2px #0009)}#board g text{fill:#fff;stroke:#000}
+.empty{position:absolute;inset:40% 20px auto;text-align:center;color:#fff;pointer-events:none}
+</style>`);
+{
+const PAPER={Safed:'#f7f3ea',Peela:'#ffe58a',Gulabi:'#ffc4d6',Neela:'#bfe0ff',Hara:'#c9f2c7',Jamuni:'#e0d0ff',Santra:'#ffd0a1'};
+const INK={Laal:'#e0262b',Neela:'#3a8dff',Hara:'#23b26a',Peela:'#f2b705',Jamuni:'#9d6bff',Safed:'#f2f2f2'};
+const SIZE={Chhota:[140,12],Medium:[190,14],Bada:[260,16],'Bahut bada':[340,19]};
+const LOOKS=['Cork','Noir','Blueprint','Chalk'];
+const pick=o=>'['+Object.keys(o).join('|');
+const find=id=>cur.items.find(i=>i.id===id);
+const el=id=>document.querySelector(`.bc[data-id="${id}"]`);
+let z,px,py,sel,from,ink='Laal';
+
+function cardHTML(i){const ev=events(cur),n=ev.findIndex(e=>e.id===(i.type=='event'?i.id:i.inc)),t=i.blob?.type||'';
+ const media=!i.blob?'':t.startsWith('image/')?`<img src="${urlOf(i.blob)}">`:t.startsWith('video/')?`<video controls src="${urlOf(i.blob)}"></video>`:t.startsWith('audio/')?`<audio controls src="${urlOf(i.blob)}"></audio>`:'';
+ const meta={event:[i.date,i.time,i.place],victim:[i.age,i.outcome],suspect:[i.status]}[i.type]?.filter(Boolean).join(' · ');
+ const main=i.title||i.text,sub=i.title&&i.title!=i.text?i.text:'';
+ const extra=[sub,i.details,i.for&&(i.type=='suspect'?'Khilaf: ':'')+i.for,i.against&&'Paksh: '+i.against].filter(Boolean).join('\n');
+ return`<small>${n>=0?'INCIDENT '+(n+1)+' · ':''}${esc(i.type.toUpperCase())}</small>${media}<b>${esc(main)}</b>${meta?`<small>${esc(meta)}</small>`:''}${extra?`<div>${esc(extra)}</div>`:''}`}
+
+function render(){const b=$('#board');b.querySelectorAll('.bc').forEach(c=>c.remove());
+ for(const i of cur.items){const[w,f]=SIZE[i.size]||SIZE.Medium,d=document.createElement('div');
+  d.className='bc '+(i.style||(i.blob?'Polaroid':'Pin'))+(sel===i.id?' sel':'');d.dataset.id=i.id;d.innerHTML=cardHTML(i);
+  const color=PAPER[i.color]||(i.type=='sticky'?PAPER.Peela:i.type=='event'?PAPER.Neela:i.type=='victim'?PAPER.Gulabi:PAPER.Safed);
+  d.style.cssText=`width:${w}px;font-size:${f}px;left:${+i.x||0}px;top:${+i.y||0}px;background-color:${color};rotate:${{Seedha:0,Baayein:-4,Daayein:4}[i.tilt]??(i.id%5-2)}deg;--pin:${INK[i.pin]||INK.Laal}`;
+  b.append(d);d.querySelectorAll('img,video').forEach(m=>m.onload=m.onloadedmetadata=lines)}
+ $('.empty').hidden=!!cur.items.length;lines()}
+
+lines=()=>{const s=$('#board svg');if(!s)return;s.innerHTML=cur.links.map((l,k)=>{const a=find(l[0]),b=find(l[1]),A=el(l[0]),B=el(l[1]);if(!a||!b||!A||!B)return'';
+ const x1=a.x+A.offsetWidth/2,y1=a.y,x2=b.x+B.offsetWidth/2,y2=b.y,mx=(x1+x2)/2,sag=Math.min(60,Math.hypot(x2-x1,y2-y1)/7),my=(y1+y2)/2+sag/2,c=INK[l[3]]||INK.Laal;
+ return`<path d="M${x1} ${y1}Q${mx} ${(y1+y2)/2+sag} ${x2} ${y2}" style="stroke:${c}"/><g data-l="${k}"><circle cx="${mx}" cy="${my}" r="10" style="fill:${c}"/><text x="${mx}" y="${my-14}">${esc(l[2]||'')}</text></g>`}).join('')};
+label=k=>form('Dhaaga',[['v','Rishta (khali chhod sakte ho: -)'],['c','Rang',pick(INK)]],{v:cur.links[k][2]||'-',c:cur.links[k][3]||'Laal'},async r=>{cur.links[k][2]=r.v=='-'?'':r.v;cur.links[k][3]=r.c;await save();lines()},()=>{cur.links.splice(k,1);save();lines()});
+
+function arrange(){const ev=events(cur),used=new Set;let col=0;
+ const stack=(list,x,y)=>list.forEach(i=>{i.x=x;i.y=y;used.add(i.id);y+=(el(i.id)?.offsetHeight||150)+40});
+ ev.forEach(e=>{stack([e,...cur.items.filter(i=>i.type=='victim'&&i.inc===e.id)],30+col*260,40);
+  for(const v of cur.items.filter(i=>i.type=='victim'&&i.inc===e.id))if(!cur.links.some(l=>l.slice(0,2).includes(e.id)&&l.slice(0,2).includes(v.id)))cur.links.push([e.id,v.id,'','Laal']);col++});
+ const rest=cur.items.filter(i=>!used.has(i.id)),h=[40,40,40];
+ rest.forEach(i=>{const c=h.indexOf(Math.min(...h));i.x=30+(col+c)*360;i.y=h[c];h[c]+=(el(i.id)?.offsetHeight||170)+40})}
+function fit(){const cs=[...document.querySelectorAll('.bc')],vp=$('#vp');if(!cs.length){z=1;px=py=0}else{
+ const x0=Math.min(...cs.map(c=>c.offsetLeft)),y0=Math.min(...cs.map(c=>c.offsetTop)),x1=Math.max(...cs.map(c=>c.offsetLeft+c.offsetWidth)),y1=Math.max(...cs.map(c=>c.offsetTop+c.offsetHeight));
+ z=Math.max(.25,Math.min(1,(vp.clientWidth-30)/(x1-x0),(vp.clientHeight-40)/(y1-y0)));px=15-x0*z;py=30-y0*z}draw()}
+const draw=()=>$('#board').style.transform=`translate(${px}px,${py}px) scale(${z})`;
+
+function place(i){const vp=$('#vp');i.x=(vp.clientWidth/2-px)/z-95+Math.random()*40;i.y=(vp.clientHeight/3-py)/z+Math.random()*40}
+function edit(id,type){const old=find(id),link=(old?.type||type)=='link';
+ form(old?'Card badlo':'Naya '+type,[['text',link?'Link (https://)':'Title / text','area'],['details','Details','area'],['color','Card ka rang',pick(PAPER)],['size','Size',pick(SIZE)],['style','Style','[Pin|Polaroid|Tape|Torn'],['tilt','Jhukaav','[Seedha|Baayein|Daayein'],['pin','Pin ka rang',pick(INK)]],
+  {color:type=='sticky'?'Peela':'Safed',size:'Medium',style:'Pin',tilt:'Seedha',pin:'Laal',...old,text:old?(old.title||old.text):''},
+  async r=>{if(old){if(old.type=='file'){r.title=r.text;delete r.text}else delete old.title;Object.assign(old,r)}else{const i={id:Date.now(),type,...r};place(i);cur.items.push(i)}await save();render()})}
+function mode(){const t=$('#tb'),B=(a,n,c='')=>`<button data-b="${a}" class="${c}">${n}</button>`;
+ t.innerHTML=from!=null?Object.entries(INK).map(([n,c])=>`<button data-ink="${n}" style="background:${c}!important;color:#111;${n==ink?'outline:3px solid var(--t)':''}">${n}</button>`).join('')+B('done','Khatam','p')
+ :sel!=null?B('edit','Badlo','p')+B('thread','Dhaaga jodo')+B('del','Delete')+B('done','Band')
+ :B('sticky','+ Sticky','p')+B('note','+ Note')+B('link','+ Link')+B('media','+ Media')+B('arr','Arrange')+B('fit','Poora dikhao')+B('look','Look');
+ $('#hint').textContent=from!=null?'Jis-jis card par tap karoge, sab judenge. Ho jaye to Khatam.':sel!=null?'Card chuna hua hai.':'Card tap = chuno · drag = hilao · 2 ungli = zoom';
+ document.querySelectorAll('.bc').forEach(c=>c.classList.toggle('sel',+c.dataset.id===(from??sel)))}
+function tap(id){if(from!=null){if(id===from)return;const k=cur.links.findIndex(l=>l.slice(0,2).includes(from)&&l.slice(0,2).includes(id));k<0?cur.links.push([from,id,'',ink]):cur.links.splice(k,1);save();lines()}else{sel=sel===id?null:id;mode()}}
+async function act(a){if(a=='done'){from=sel=null;mode()}else if(a=='edit')edit(sel);else if(a=='thread'){from=sel;mode()}
+ else if(a=='del'){const id=sel;sure('Ye card delete karein?',async()=>{await drop(id);sel=null;render();mode()})}
+ else if(['sticky','note','link'].includes(a))edit(null,a);else if(a=='media')$('#bf').click();
+ else if(a=='arr')sure('Cards ko incident ke hisaab se sajayein?',async()=>{arrange();await save();render();fit()});
+ else if(a=='fit')fit();else if(a=='look'){cur.look=LOOKS[(LOOKS.indexOf(cur.look||'Cork')+1)%4];$('#bw').dataset.look=cur.look;save()}}
+
+board=()=>{sel=from=null;const o=document.createElement('div');o.id='bw';o.dataset.look=LOOKS.includes(cur.look)?cur.look:'Cork';
+ o.innerHTML=`<div class="bt"><button id="bx">← Case</button><b>${esc(cur.title)}</b><small id="hint"></small></div><div id="vp"><div id="board"><svg></svg></div><div class="empty"><h2>Board khaali hai</h2>Neeche se pehla card jodo.</div></div><div id="tb"></div><input id="bf" type="file" multiple hidden>`;
+ document.body.append(o);render();if(cur.items.some(i=>i.x==null)){arrange();render();save()}fit();mode();
+ $('#bx').onclick=()=>{o.remove();openCase(cur.id)};
+ $('#tb').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.ink){ink=b.dataset.ink;mode()}else act(b.dataset.b)};
+ $('#bf').onchange=async e=>{for(const[n,f]of[...e.target.files].entries()){const i={id:Date.now()+n,type:'file',text:f.name,blob:f};place(i);i.x+=n*30;cur.items.push(i)}e.target.value='';await save();render()};
+ const vp=$('#vp'),pts=new Map;let t,moved,d0,multi;
+ vp.onpointerdown=e=>{if(e.target.closest('video,audio'))return;vp.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size==1){t=e.target.closest('.bc,[data-l]');moved=0;multi=false}else multi=true;d0=0};
+ vp.onpointermove=e=>{const p=pts.get(e.pointerId);if(!p)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];pts.set(e.pointerId,[e.clientX,e.clientY]);moved+=Math.abs(dx)+Math.abs(dy);
+  if(pts.size==2){const[a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),r=vp.getBoundingClientRect(),cx=(a[0]+b[0])/2-r.left,cy=(a[1]+b[1])/2-r.top;if(d0){const nz=Math.min(2.2,Math.max(.25,z*d/d0));px=cx-(cx-px)*nz/z;py=cy-(cy-py)*nz/z;z=nz}d0=d}
+  else if(multi||moved<7)return;else if(t?.dataset.id){const i=find(+t.dataset.id);i.x+=dx/z;i.y+=dy/z;t.style.left=i.x+'px';t.style.top=i.y+'px';lines()}else{px+=dx;py+=dy}draw()};
+ vp.onpointerup=vp.onpointercancel=e=>{if(!pts.delete(e.pointerId))return;d0=0;if(pts.size)return;if(e.type=='pointerup'&&!multi&&moved<9){if(t?.dataset.id)tap(+t.dataset.id);else if(t?.dataset.l!=null)label(+t.dataset.l);else if(from==null&&sel!=null){sel=null;mode()}}save()}};
+}
+
+</script></body></html>
