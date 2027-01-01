@@ -631,4 +631,27 @@ window.lKeep=async n=>{const list=await all(),text=load()[n].t;if(!list.length)r
 const b=document.createElement('button');b.innerHTML=ic('signal')+'L';b.onclick=()=>lPage();document.querySelector('nav button:nth-child(3)').after(b);
 }
 
+</script><script>
+document.head.insertAdjacentHTML('beforeend',`<style>
+nav{align-items:center}nav button.lb-l{flex:0 0 66px!important;width:66px;height:66px;min-height:66px;padding:0;margin-top:-30px;border-radius:50%!important;overflow:visible;background:var(--bg)!important;border:1.5px solid var(--a)!important;box-shadow:0 6px 22px var(--g1);color:var(--t)}
+nav button.lb-l.on{background:linear-gradient(135deg,var(--a),var(--a2))!important;color:var(--bg)}
+nav button.lb-l svg{width:46px;height:46px;fill:currentColor}nav button.lb-l .rip{display:none}
+.lban svg{width:1em;height:1em;fill:currentColor}
+</style>`);
+{
+const LOGO='<svg viewBox="0 0 48 48"><path d="M13 9h15v3h-4v23h9l4-8h2l-2 13H13v-3h4V12h-4z"/></svg>';
+const nav=document.querySelector('nav'),btn=[...nav.children].find(b=>b.textContent.trim()=='L');
+[...nav.children].find(b=>b.textContent.trim()=='Search')?.remove();
+btn.className='lb-l';btn.innerHTML=LOGO;btn.setAttribute('aria-label','L assistant');
+nav.insertBefore(btn,nav.children[2]);
+const names=(k,v)=>[...v[1].split(',').map(w=>w.slice(0,w.lastIndexOf(' '))),...v[2].map(x=>x[0])];
+window.lFind=q=>{q=q.toLowerCase().trim();const out=[];
+ if(q)for(const[k,v]of Object.entries(CATS)){const hit=names(k,v).filter(n=>(n+' '+k).toLowerCase().includes(q));if(hit.length)out.push(`<div class="card" onclick="cat('${k}')"><small>${k}</small><b>${hit.join(', ')}</b></div>`)}
+ $('#lf').innerHTML=out.join('')||(q?'<p class="m">Tool nahi mila. Neeche L se poochho.</p>':'')};
+const page=lPage;
+window.lPage=d=>{page(d);const b=document.querySelector('#v .ban');b.querySelector('i').className='lban';b.querySelector('i').innerHTML=LOGO;
+ b.insertAdjacentHTML('afterend','<input placeholder="Tool ya category dhoondo…" oninput="lFind(this.value)" autocapitalize="off"><div id="lf"></div>')};
+btn.onclick=()=>lPage();
+}
+
 </script></body></html>
