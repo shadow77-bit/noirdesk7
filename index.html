@@ -654,4 +654,34 @@ window.lPage=d=>{page(d);const b=document.querySelector('#v .ban');b.querySelect
 btn.onclick=()=>lPage();
 }
 
-</script><style id="noanim">#v,body[data-dir] #v{animation:none!important}.rv,.card.rv{opacity:1!important;transform:none!important;transition:none!important}</style></body></html>
+</script><style id="noanim">#v,body[data-dir] #v{animation:none!important}.rv,.card.rv{opacity:1!important;transform:none!important;transition:none!important}</style><script>
+document.head.insertAdjacentHTML('beforeend',`<style>
+.ans h3{margin:18px 0 8px;font-size:13px;letter-spacing:2px!important;color:var(--a);border-bottom:1px solid var(--edge);padding-bottom:6px}
+.ans p{margin:6px 0;white-space:pre-wrap;word-break:break-word}.ans .li{position:relative;padding-left:16px}
+.ans .li:before{content:"";position:absolute;left:2px;top:.65em;width:5px;height:5px;border-radius:50%;background:var(--a)}
+.ans a{color:var(--a);word-break:break-all}.ans em{font:700 11px system-ui;border:1px solid var(--a);border-radius:20px;padding:1px 8px;white-space:nowrap}
+</style>`);
+{
+const clean=t=>t.split('\n').map(l=>{
+ if(/^\s*([-_*]\s*){3,}$/.test(l)||/^\s*\|?[\s:|-]+\|[\s:|-]*$/.test(l))return'';
+ let h=l.match(/^\s*#{1,6}\s*(.+)/)||l.match(/^\s*\*\*([^*]+)\*\*:?\s*$/);
+ l=(h?h[1]:l).replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,'$1: $2').replace(/^\s*[*+-]\s+/,'• ').replace(/\*\*|__|`/g,'').replace(/(^|\s)\*([^*\n]+)\*/g,'$1$2').replace(/^\s*>\s?/,'').replace(/^\|/,'').replace(/\|$/,'').replace(/\s*\|\s*/g,' · ');
+ return h?'\n'+l.replace(/^\d+[.)]\s*/,'').toUpperCase().replace(/HTTPS?:\/\/\S+/g,u=>u.toLowerCase()):l}).join('\n').replace(/\n{3,}/g,'\n\n').trim();
+const html=t=>clean(t).split('\n').map(l=>{if(!l.trim())return'';
+ const head=l.length<70&&/[A-Z]/.test(l)&&l==l.toUpperCase()&&!l.startsWith('•');
+ const body=esc(l.replace(/^• /,'')).replace(/https?:\/\/[^\s<)\]]+/g,u=>`<a target="_blank" rel="noopener" href="${u}">${u}</a>`).replace(/\[(Confirmed|Disputed|Andaaza)\]/gi,'<em>$1</em>');
+ return head?`<h3>${body}</h3>`:`<p class="${l.startsWith('• ')?'li':''}">${body}</p>`}).join('');
+const paint=()=>document.querySelectorAll('#v button[onclick^="lKeep("],#v button[onclick^="wKeep("]').forEach(b=>{
+ const card=b.closest('.card');if(card.dataset.clean)return;card.dataset.clean=1;
+ const[,k,n]=b.getAttribute('onclick').match(/(\w+)\((\d+)/),m=(k=='lKeep'?JSON.parse(localStorage.lchat||'[]'):cur.chat)[n];if(!m)return;
+ const row=b.parentNode;card.style.whiteSpace='normal';card.innerHTML=`<small>L</small><div class="ans">${html(m.t)}</div>`;card.append(row)});
+new MutationObserver(paint).observe($('#v'),{childList:true,subtree:true});
+const real=window.fetch.bind(window);
+window.fetch=async(u,o)=>{if(!String(u).includes('generativelanguage'))return real(u,o);
+ const body=JSON.parse(o.body);body.systemInstruction.parts[0].text+=`\nLIKHNE KA TAREEKA: har category alag '## ' heading mein (jaise Overview, Incident, Victims, Suspects, Evidence, Current status, Sources; sirf jo zaroori ho). Neeche chhote '- ' points. Table, emoji, lambi line aur '---' nahi. Sirf woh link do jo pakka pata ho; warna website ka naam aur search shabd likho.`;
+ const r=await real(u,{...o,body:JSON.stringify(body)}),j=await r.json();
+ for(const p of j.candidates?.[0]?.content?.parts||[])if(p.text)p.text=clean(p.text);
+ return new Response(JSON.stringify(j),{status:r.status,headers:{'Content-Type':'application/json'}})};
+}
+
+</script></body></html>
